@@ -16,9 +16,15 @@ jobs:
   factory-image:
     name: Build BambuTagger-Status.bin (factory image)
     runs-on: ubuntu-latest
+    env:
+      # Injected by scripts/version.py into the firmware build (release tag
+      # e.g. v1.0.3 -> firmware version 1.0.3).
+      STATUS_VERSION: ${{ github.event_name == 'release' && github.event.release.tag_name || github.ref_name }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -82,3 +88,10 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
         run: gh release upload "${{ github.event.release.tag_name }}" dist/BambuTagger-Status.bin dist/firmware.bin --clobber
+
+      - name: Set release title to version
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release edit "${{ github.event.release.tag_name }}" --title "${{ github.event.release.tag_name }}"
