@@ -7,7 +7,7 @@ import { useStatus } from '../lib/store';
 import type { LogLine } from '../lib/types';
 
 const sleep = (ms: number) => new Promise<void>((r) => window.setTimeout(r, ms));
-const MAX_FW_BYTES = 2.5 * 1024 * 1024;
+const MAX_FW_BYTES = 1.5 * 1024 * 1024;
 
 type OtaPhase = 'idle' | 'uploading' | 'installing' | 'done' | 'error';
 
@@ -222,7 +222,7 @@ export function FirmwarePage() {
           <div className="ota-drop">
             <UploadCloud size={26} />
             <strong>{file ? file.name : 'Firmware-Datei hierher ziehen'}</strong>
-            <span className="muted small">{file ? formatBytes(file.size) : 'oder auswählen (.bin, max. 2,5 MB)'}</span>
+            <span className="muted small">{file ? formatBytes(file.size) : 'oder auswählen (.bin, max. 1,5 MB)'}</span>
             <Button variant="outline" size="sm" onClick={() => fileRef.current?.click()} disabled={phase === 'uploading' || phase === 'installing'}>
               {file ? 'Andere Datei wählen' : 'Datei auswählen'}
             </Button>

@@ -32,7 +32,7 @@
 
 | Bauteil | Empfehlung |
 | --- | --- |
-| MCU | ESP32-S3 (8 MB Flash reichen; 16-MB-Module funktionieren ebenfalls), Arduino-Framework |
+| MCU | ESP32-S3 mit **4 MB Flash** (Standard); 8- oder 16-MB-Module funktionieren ebenfalls, Arduino-Framework |
 | LED-Streifen | WS2812B / NeoPixel, 5 V, Standard **26 LEDs** |
 | LED-Daten | Standard **GPIO 16** (im Web-UI änderbar) |
 | Stromversorgung | 5-V-Netzteil passend zur LED-Anzahl (bis zu 60 mA pro LED bei voller Weißlast) |
@@ -47,7 +47,7 @@ ESP32-S3 GND ──────────► LED-Streifen GND
 5-V-Netzteil GND ──────► ESP32-S3 GND (gemeinsame Masse!)
 ```
 
-> ⚡ Den LED-Streifen nicht direkt aus dem ESP32 versorgen. Bei 60 LEDs sind bei voller Weißlast ca. 3,6 A nötig; für 26 LEDs ca. 1,6 A. Die Firmware ist für 8 MB Flash ausgelegt (`partitions.csv` mit zwei 2,5-MB-OTA-Slots und LittleFS-Datenpartition), läuft aber auch auf 16-MB-Modulen.
+> ⚡ Den LED-Streifen nicht direkt aus dem ESP32 versorgen. Bei 60 LEDs sind bei voller Weißlast ca. 3,6 A nötig; für 26 LEDs ca. 1,6 A. Die Firmware ist für 4 MB Flash ausgelegt (`partitions.csv` mit zwei 1,5-MB-OTA-Slots und 896-KB-LittleFS-Datenpartition) und läuft auch auf 8- oder 16-MB-Modulen.
 
 ---
 
@@ -180,7 +180,7 @@ Alle Endpunkte liegen unter `/api/` und senden CORS-Header.
 ```text
 BambuTagger-Status/
 ├── platformio.ini              # PlatformIO-Projekt (ESP32-S3, Arduino, LittleFS)
-├── partitions.csv              # 8-MB-Layout: 2 × 2,5 MB OTA + LittleFS
+├── partitions.csv              # 4-MB-Layout: 2 × 1,5 MB OTA + 896 KB LittleFS
 ├── scripts/embed_web.py        # bettet web/dist gzip-komprimiert in die Firmware ein
 ├── src/
 │   ├── main.cpp                # Setup, LED-Task, Netzwerk-Task
@@ -209,7 +209,7 @@ Die Firmware basiert auf der Logik des ursprünglichen **BambuLED** (LED-Animati
 - **Drucker bleibt „Verbinde …“:** IP, Seriennummer und Zugangscode prüfen; der Drucker muss im LAN-Only-Modus erreichbar sein. Bei Global-Modus zuerst anmelden, dann „Speichern & verbinden“ (Neustart).
 - **WLAN wird nicht gefunden:** Nur 2,4 GHz wird unterstützt. Hotspot-Fallback nutzen und im Netzwerk-Tab wechseln.
 - **Gerät nicht unter `bambuled.local` erreichbar:** IP-Adresse direkt verwenden; Hostname muss 3–31 Zeichen lang sein und mit einem Buchstaben beginnen.
-- **Firmware-Update:** Nur `.bin`-Dateien bis 2,5 MB über die Firmware-Seite hochladen; während des Updates nicht vom Strom trennen.
+- **Firmware-Update:** Nur `.bin`-Dateien bis 1,5 MB über die Firmware-Seite hochladen; während des Updates nicht vom Strom trennen.
 
 ---
 
