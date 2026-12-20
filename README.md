@@ -8,6 +8,20 @@ Ein ESP32-S3-Statuslicht für Bambu-Lab-3D-Drucker mit WS2812B-LED-Streifen, Liv
 
 ---
 
+## Screenshots
+
+| Übersicht mit Live-Vorschau | LEDs & Farben |
+| --- | --- |
+| [![Übersicht mit Live-LED-Vorschau, Schnellzugriff und Statuskarte](docs/screenshots/overview.png)](docs/screenshots/overview.png) | [![LEDs & Farben mit Zustandsfarben, Helligkeit und Nachtmodus](docs/screenshots/leds.png)](docs/screenshots/leds.png) |
+| **Drucker & MQTT** | **Netzwerk & Hotspot** |
+| [![Drucker-Konfiguration mit lokalem MQTT und Cloud-Anmeldung](docs/screenshots/printer.png)](docs/screenshots/printer.png) | [![Netzwerk mit WLAN-Scan, Hostname und Hotspot](docs/screenshots/network.png)](docs/screenshots/network.png) |
+| **Firmware & OTA** | |
+| [![Firmware-Seite mit Systeminfo, GitHub-Update und Protokoll](docs/screenshots/firmware.png)](docs/screenshots/firmware.png) | |
+
+Alle Aufnahmen stammen aus dem Demo-Modus (`?demo=1`) der eingebetteten Web-Oberfläche.
+
+---
+
 ## Funktionen
 
 | Bereich | Details |
