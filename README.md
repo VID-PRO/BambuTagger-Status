@@ -226,6 +226,8 @@ Alle Endpunkte liegen unter `/api/` und senden CORS-Header.
 | `POST /api/preview` | Vorschauzustand setzen (`{ "state": "printing" }` oder `null`) |
 | `POST /api/auth/login` / `verify` / `renew` | Bambu-Cloud-Anmeldung und Token-Erneuerung |
 | `POST /api/ota` | Firmware-Upload (multipart, Feld `firmware`) |
+| `GET /api/ota/check` | Neuestes GitHub-Release prüfen (`firmware.bin`, Vergleich mit `STATUS_VERSION`) |
+| `POST /api/ota/github` | Firmware vom GitHub-Release laden und installieren, danach Neustart |
 | `POST /api/system/reboot` / `POST /api/system/reset` | Neustart / Werkseinstellungen (`{ "confirm": "RESET" }`) |
 | `GET /api/logs` | Systemprotokoll (Ringpuffer, 80 Zeilen) |
 

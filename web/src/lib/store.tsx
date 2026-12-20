@@ -45,6 +45,8 @@ interface StatusContextValue {
   authVerify(email: string, code: string): Promise<AuthResult>;
   authRenew(email: string, password: string): Promise<AuthResult>;
   uploadFirmware(file: File, onProgress: (pct: number) => void): Promise<void>;
+  checkRelease(): Promise<import('./types').ReleaseInfo>;
+  updateFromGithub(): Promise<{ tag?: string }>;
   reboot(): Promise<void>;
   factoryReset(): Promise<void>;
   getLogs(): Promise<LogLine[]>;
@@ -378,6 +380,16 @@ export function StatusProvider({ children }: { children: React.ReactNode }) {
     [requireBackend],
   );
 
+  const checkRelease = useCallback(
+    () => requireBackend().checkRelease(),
+    [requireBackend],
+  );
+
+  const updateFromGithub = useCallback(
+    () => requireBackend().updateFromGithub(),
+    [requireBackend],
+  );
+
   const reboot = useCallback(async () => {
     const b = requireBackend();
     try {
@@ -499,6 +511,8 @@ export function StatusProvider({ children }: { children: React.ReactNode }) {
       authVerify,
       authRenew,
       uploadFirmware,
+      checkRelease,
+      updateFromGithub,
       reboot,
       factoryReset,
       getLogs,
@@ -510,7 +524,7 @@ export function StatusProvider({ children }: { children: React.ReactNode }) {
     [
       ready, backend, status, config, connected, lastError, toasts, toast, dismissToast, refresh, setPreview,
       updateLed, setLights, updatePrinter, updateWifi, updateAp, scanWifi, authLogin, authVerify, authRenew,
-      uploadFirmware, reboot, factoryReset, getLogs, connectRemote, switchToDemo, demoSim, setDemoSim,
+      uploadFirmware, checkRelease, updateFromGithub, reboot, factoryReset, getLogs, connectRemote, switchToDemo, demoSim, setDemoSim,
     ],
   );
 

@@ -85,6 +85,13 @@ export type LedStateName =
   | 'homing'
   | 'auto_off';
 
+export interface ReleaseInfo {
+  current: string;
+  latest: string;
+  update: boolean;
+  size?: number;
+}
+
 export interface DeviceInfo {
   name: string;
   version: string;

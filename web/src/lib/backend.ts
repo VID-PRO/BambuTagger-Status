@@ -7,6 +7,7 @@ import type {
   LedUpdate,
   LogLine,
   PrinterUpdate,
+  ReleaseInfo,
   StatusResponse,
   WifiNetwork,
   WifiUpdate,
@@ -29,6 +30,8 @@ export interface Backend {
   authVerify(email: string, code: string): Promise<AuthResult>;
   authRenew(email: string, password: string): Promise<AuthResult>;
   uploadFirmware(file: File, onProgress: (pct: number) => void): Promise<void>;
+  checkRelease(): Promise<ReleaseInfo>;
+  updateFromGithub(): Promise<{ tag?: string }>;
   reboot(): Promise<void>;
   factoryReset(): Promise<void>;
   /** Demo only: mutate the simulated printer. */
@@ -176,6 +179,33 @@ export class HttpBackend implements Backend {
       form.append('firmware', file, file.name);
       xhr.send(form);
     });
+  }
+  async checkRelease(): Promise<ReleaseInfo> {
+    const raw = await httpJson<{
+      ok?: boolean;
+      current?: string;
+      latest?: string;
+      update?: boolean;
+      size?: number;
+      error?: string;
+    }>(this.baseUrl, '/api/ota/check', {}, 25000);
+    if (raw.ok === false) throw new ApiError(raw.error || 'GitHub-Release konnte nicht geprüft werden.');
+    return {
+      current: raw.current || '',
+      latest: raw.latest || raw.current || '',
+      update: Boolean(raw.update),
+      size: raw.size,
+    };
+  }
+  async updateFromGithub(): Promise<{ tag?: string }> {
+    const raw = await httpJson<{ ok?: boolean; tag?: string; error?: string }>(
+      this.baseUrl,
+      '/api/ota/github',
+      { method: 'POST' },
+      180000,
+    );
+    if (raw.ok === false) throw new ApiError(raw.error || 'Update fehlgeschlagen.');
+    return { tag: raw.tag };
   }
   async reboot() {
     await httpJson(this.baseUrl, '/api/system/reboot', { method: 'POST' }, 4000);

@@ -320,6 +320,16 @@ export class MockBackend implements Backend {
     this.addLog('I', 'Demo: Firmware-Update abgeschlossen');
   }
 
+  async checkRelease() {
+    await new Promise<void>((r) => window.setTimeout(r, 400));
+    return { current: 'v1.0.0', latest: '1.0.0', update: false, size: 0 };
+  }
+
+  async updateFromGithub(): Promise<{ tag?: string }> {
+    await new Promise<void>((r) => window.setTimeout(r, 800));
+    throw new Error('Bereits aktuell (Demo).');
+  }
+
   async reboot(): Promise<void> {
     this.addLog('I', 'Neustart angefordert');
     await new Promise<void>((r) => window.setTimeout(r, 300));

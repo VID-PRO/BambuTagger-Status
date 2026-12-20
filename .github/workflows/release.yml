@@ -64,12 +64,16 @@ jobs:
             0x10000 .pio/build/esp32s3/firmware.bin
           ls -lh dist/BambuTagger-Status.bin
           sha256sum dist/BambuTagger-Status.bin
+          cp .pio/build/esp32s3/firmware.bin dist/firmware.bin
+          ls -lh dist/firmware.bin
 
       - name: Upload workflow artifact
         uses: actions/upload-artifact@v4
         with:
           name: BambuTagger-Status-factory-image
-          path: dist/BambuTagger-Status.bin
+          path: |
+            dist/BambuTagger-Status.bin
+            dist/firmware.bin
           if-no-files-found: error
 
       - name: Attach factory image to release
@@ -77,4 +81,4 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
-        run: gh release upload "${{ github.event.release.tag_name }}" dist/BambuTagger-Status.bin --clobber
+        run: gh release upload "${{ github.event.release.tag_name }}" dist/BambuTagger-Status.bin dist/firmware.bin --clobber
