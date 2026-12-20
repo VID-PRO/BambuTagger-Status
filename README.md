@@ -1,22 +1,57 @@
-# BambuTagger-Status
+<p align="center">
+  <img src="Logo/klein.png" alt="BambuTagger" width="220">
+</p>
 
-![BambuTagger Logo](web/public/favicon.png)
+<h1 align="center">BambuTagger-Status</h1>
 
-Ein ESP32-S3-Statuslicht für Bambu-Lab-3D-Drucker mit WS2812B-LED-Streifen, Live-Vorschau im Browser und vollständiger Konfiguration über WLAN.
+<p align="center">
+  <strong>ESP32-S3-Statuslicht für Bambu-Lab-3D-Drucker</strong><br>
+  WS2812B-LED-Streifen · Live-Vorschau im Browser · vollständige WLAN-Konfiguration
+</p>
 
+<p align="center">
+  <a href="https://www.bambutagger.de"><img alt="BambuTagger" src="https://img.shields.io/badge/BambuTagger-Project-00C64D?style=flat-square"></a>
+  <img alt="Platform" src="https://img.shields.io/badge/Platform-ESP32--S3-2D2D2D?style=flat-square">
+  <img alt="Framework" src="https://img.shields.io/badge/Framework-Arduino-2D2D2D?style=flat-square">
+  <img alt="Web UI" src="https://img.shields.io/badge/Web_UI-React_%2B_Vite-61DAFB?style=flat-square">
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square"></a>
+  <a href="https://ko-fi.com/bambutagger"><img alt="Ko-fi" src="https://img.shields.io/badge/Ko--fi-Support-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white"></a>
+</p>
+
+<p align="center">
+  <a href="docs/screenshots/overview.png"><img src="docs/screenshots/overview.png" alt="BambuTagger-Status Web-Oberfläche: Übersicht mit Live-LED-Vorschau, Druckerdaten und Schnellzugriff" width="760"></a><br>
+  <sub><b>Web UI · Übersicht</b> — Live-LED-Vorschau, Druckerdaten und Schnellzugriff (Demo-Modus).</sub>
+</p>
+
+> [!NOTE]
 > Kein offizielles Produkt von Bambu Lab. Die Firmware nutzt die lokalen Statusdaten des Druckers per MQTT (LAN) oder optional die Bambu Cloud.
 
 ---
 
 ## Screenshots
 
-| Übersicht mit Live-Vorschau | LEDs & Farben |
-| --- | --- |
-| [![Übersicht mit Live-LED-Vorschau, Schnellzugriff und Statuskarte](docs/screenshots/overview.png)](docs/screenshots/overview.png) | [![LEDs & Farben mit Zustandsfarben, Helligkeit und Nachtmodus](docs/screenshots/leds.png)](docs/screenshots/leds.png) |
-| **Drucker & MQTT** | **Netzwerk & Hotspot** |
-| [![Drucker-Konfiguration mit lokalem MQTT und Cloud-Anmeldung](docs/screenshots/printer.png)](docs/screenshots/printer.png) | [![Netzwerk mit WLAN-Scan, Hostname und Hotspot](docs/screenshots/network.png)](docs/screenshots/network.png) |
-| **Firmware & OTA** | |
-| [![Firmware-Seite mit Systeminfo, GitHub-Update und Protokoll](docs/screenshots/firmware.png)](docs/screenshots/firmware.png) | |
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="docs/screenshots/leds.png"><img src="docs/screenshots/leds.png" alt="LEDs und Farben mit Zustandsfarben, Helligkeit und Nachtmodus" width="380"></a><br>
+      <sub><b>LEDs &amp; Farben</b> — 12 Zustandsfarben, Helligkeit, Nachtmodus und Animationsrichtung</sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="docs/screenshots/printer.png"><img src="docs/screenshots/printer.png" alt="Drucker-Konfiguration mit lokalem MQTT und Cloud-Anmeldung" width="380"></a><br>
+      <sub><b>Drucker &amp; MQTT</b> — lokaler/globaler Modus, Cloud-Anmeldung und Fernsteuerung</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="docs/screenshots/network.png"><img src="docs/screenshots/network.png" alt="Netzwerk mit WLAN-Scan, Hostname und Hotspot" width="380"></a><br>
+      <sub><b>Netzwerk &amp; Hotspot</b> — WLAN-Scan, Hostname (mDNS) und Hotspot-Einstellungen</sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="docs/screenshots/firmware.png"><img src="docs/screenshots/firmware.png" alt="Firmware-Seite mit Systeminfo, GitHub-Update und Protokoll" width="380"></a><br>
+      <sub><b>Firmware &amp; OTA</b> — Systeminfo, GitHub-Update, Protokoll und Werkseinstellungen</sub>
+    </td>
+  </tr>
+</table>
 
 Alle Aufnahmen stammen aus dem Demo-Modus (`?demo=1`) der eingebetteten Web-Oberfläche.
 
@@ -61,6 +96,7 @@ ESP32-S3 GND ──────────► LED-Streifen GND
 5-V-Netzteil GND ──────► ESP32-S3 GND (gemeinsame Masse!)
 ```
 
+> [!WARNING]
 > ⚡ Den LED-Streifen nicht direkt aus dem ESP32 versorgen. Bei 60 LEDs sind bei voller Weißlast ca. 3,6 A nötig; für 26 LEDs ca. 1,6 A. Die Firmware ist für 4 MB Flash ausgelegt (`partitions.csv` mit zwei 1,5-MB-OTA-Slots und 896-KB-LittleFS-Datenpartition) und läuft auch auf 8- oder 16-MB-Modulen.
 
 ---
@@ -240,3 +276,9 @@ Dieses Projekt steht unter der **GNU General Public License v3.0** (siehe [LICEN
 - LED-Logik und Druckerstatus-Auswertung basieren auf **BambuLED** von VID-PRO / NASA-0007.
 - Web-Design, Struktur und Komponenten sind inspiriert von **[BambuTagger-Knomi](https://github.com/VID-PRO/BambuTagger-Knomi)**.
 - Bambuddy-Statusdaten und Bambu-Lab-MQTT-Protokoll werden ohne Gewähr genutzt; kein offizielles Produkt von Bambu Lab.
+
+---
+
+<p align="center">
+  <sub>Mit ♥ für die 3D-Druck-Community gebaut · <a href="https://www.bambutagger.de">bambutagger.de</a> · <a href="https://ko-fi.com/bambutagger">Unterstützung via Ko-fi</a></sub>
+</p>
