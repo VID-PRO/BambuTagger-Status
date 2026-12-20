@@ -79,7 +79,7 @@ function defaultConfig(): ConfigResponse {
       passSet: true,
       hostname: 'bambuled',
       apAlwaysOn: false,
-      apSsid: 'BambuLED',
+      apSsid: 'BambuTagger-Status',
       apPassSet: true,
     },
   };

@@ -738,7 +738,7 @@ void reconnectRemoteControl() {
 		String chipId = String((uint32_t)ESP.getEfuseMac(), HEX);
 		chipId.toUpperCase();
 		String deviceId = (strlen(settings.device_id) > 0) ? String(settings.device_id) : chipId;
-		String clientId = "BambuLED_" + deviceId;
+		String clientId = "BambuStatus_" + deviceId;
 		
 		bool connected = false;
 		if (strlen(settings.remote_username) > 0) {

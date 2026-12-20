@@ -77,8 +77,8 @@ Die fertige Firmware liegt unter `.pio/build/esp32s3/firmware.bin`. Der erste Fl
 ## Erste Einrichtung
 
 1. Nach dem ersten Start (oder nach einem Werksreset) öffnet die Statusleuchte ihren Hotspot:
-   - **WLAN:** `BambuLED`
-   - **Passwort:** `bambuled123`
+   - **WLAN:** `BambuTagger-Status`
+   - **Passwort:** `987654321`
    - **Adresse:** `http://192.168.4.1`
 2. Mit Smartphone oder PC verbinden und die Seite öffnen (Captive Portal leitet meist automatisch weiter).
 3. **Netzwerk:** Heim-WLAN (2,4 GHz) auswählen, Passwort eingeben, speichern. Das Gerät startet neu.

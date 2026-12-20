@@ -127,8 +127,19 @@ void loadSettings() {
   copyField(settings.wifi_password, sizeof(settings.wifi_password), doc["wifi_password"] | "");
   copyField(settings.hostname, sizeof(settings.hostname), doc["hostname"] | "bambuled");
   settings.ap_always_on = doc["ap_always_on"] | false;
-  copyField(settings.ap_ssid, sizeof(settings.ap_ssid), doc["ap_ssid"] | "BambuLED");
-  copyField(settings.ap_password, sizeof(settings.ap_password), doc["ap_password"] | "bambuled123");
+  copyField(settings.ap_ssid, sizeof(settings.ap_ssid), doc["ap_ssid"] | "BambuTagger-Status");
+  copyField(settings.ap_password, sizeof(settings.ap_password), doc["ap_password"] | "987654321");
+  // Migrate the old default hotspot credentials from earlier builds.
+  bool apMigrated = false;
+  if (strcmp(settings.ap_ssid, "BambuLED") == 0) {
+    copyField(settings.ap_ssid, sizeof(settings.ap_ssid), "BambuTagger-Status");
+    apMigrated = true;
+  }
+  if (strcmp(settings.ap_password, "bambuled123") == 0) {
+    copyField(settings.ap_password, sizeof(settings.ap_password), "987654321");
+    apMigrated = true;
+  }
+  if (apMigrated) saveSettings();
 
   copyField(settings.mqtt_server, sizeof(settings.mqtt_server), doc["mqtt_server"] | "");
   copyField(settings.mqtt_password, sizeof(settings.mqtt_password), doc["mqtt_password"] | "");

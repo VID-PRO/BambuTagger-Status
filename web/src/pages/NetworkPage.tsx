@@ -150,7 +150,7 @@ export function NetworkPage() {
         </div>
         {!n.staConnected && (
           <Callout tone="info" title="So erreichst du die Statusleuchte im Hotspot-Modus">
-            Verbinde dein Gerät mit dem WLAN <strong>{n.apSsid}</strong> (Standardpasswort <code>bambuled123</code>, falls nicht geändert) und öffne <code>http://192.168.4.1</code> im Browser.
+            Verbinde dein Gerät mit dem WLAN <strong>{n.apSsid}</strong> (Standardpasswort <code>987654321</code>, falls nicht geändert) und öffne <code>http://192.168.4.1</code> im Browser.
           </Callout>
         )}
         {n.staConnected && n.apActive && (
@@ -262,7 +262,7 @@ export function NetworkPage() {
             onChange={(e) => setApPass(e.target.value)}
             placeholder={w.apPassSet ? '•••••••• (gespeichert)' : 'Mindestens 8 Zeichen'}
             error={apTouched ? apPassError : undefined}
-            hint="Standard: bambuled123"
+            hint="Standard: 987654321"
             autoComplete="new-password"
           />
         </div>
