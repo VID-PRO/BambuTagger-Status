@@ -72,6 +72,12 @@ pio run -e esp32s3 -t upload --upload-port COM5
 
 Die fertige Firmware liegt unter `.pio/build/esp32s3/firmware.bin`. Der erste Flash erfolgt per USB, spätere Updates per **OTA** in der Weboberfläche (Seite *Firmware*).
 
+Bei jedem neuen GitHub-Release (veröffentlichtes Release oder manuell gestarteter Workflow *Release Firmware*) baut GitHub Actions die Firmware und hängt das Factory-Image `BambuTagger-Status.bin` an das Release an. Das Image enthält Bootloader, Partitionstabelle, OTA-Daten und App und wird ab Adresse `0x0` per USB geflasht:
+
+```bash
+esptool.py --chip esp32s3 --port COM5 --baud 460800 write_flash 0x0 BambuTagger-Status.bin
+```
+
 ---
 
 ## Erste Einrichtung
