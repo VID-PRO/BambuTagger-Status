@@ -2,7 +2,7 @@
 
 ![BambuTagger Logo](web/public/favicon.png)
 
-**Moderne Neuauflage von BambuLED mit Web-Oberfläche im Stil von [BambuTagger-Knomi](https://github.com/VID-PRO/BambuTagger-Knomi)** – ein ESP32-S3-Statuslicht für Bambu-Lab-3D-Drucker mit WS2812B-LED-Streifen, Live-Vorschau im Browser und vollständiger Konfiguration über WLAN.
+Ein ESP32-S3-Statuslicht für Bambu-Lab-3D-Drucker mit WS2812B-LED-Streifen, Live-Vorschau im Browser und vollständiger Konfiguration über WLAN.
 
 > Kein offizielles Produkt von Bambu Lab. Die Firmware nutzt die lokalen Statusdaten des Druckers per MQTT (LAN) oder optional die Bambu Cloud.
 
