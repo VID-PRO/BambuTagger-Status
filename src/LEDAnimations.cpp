@@ -77,158 +77,120 @@ uint32_t getStateColor(int stateIndex) {
 	return strip.Color(r, g, b);
 }
 
+// Moves the white head smoothly back and forth across the lit LEDs. Time-based
+// (not progress-change-based), so growing progress never makes the head jump.
+static void advanceMovingHead_(float &pos, int &dir, int count, unsigned long now, unsigned long &lastMs,
+                               int headSpeedMs) {
+  float dt = lastMs == 0 ? 0.0f : (now - lastMs) / 1000.0f;
+  lastMs = now;
+  if (dt > 0.2f) dt = 0.2f;
+  if (count <= 1) {
+    pos = 0;
+    return;
+  }
+  if (pos > count - 1) pos = count - 1;
+  const float speed = 1000.0f / (float) max(headSpeedMs, 30);
+  pos += dir * speed * dt;
+  if (pos >= count - 1) {
+    pos = count - 1;
+    dir = -1;
+  } else if (pos <= 0) {
+    pos = 0;
+    dir = 1;
+  }
+}
+
+static int headLedIndex_(int headPos, int count, int ledCount, int direction) {
+  if (headPos < 0) headPos = 0;
+  if (headPos > count - 1) headPos = count - 1;
+  if (direction > 0) return headPos;
+  return ledCount - count + (count - 1 - headPos);
+}
+
 void showDownloadProgress() {
-	// Check if progress has changed and reset head animation if needed
-	if (printer_state.download_progress != last_download_progress) {
-		unsigned long currentTime = millis();
-		int progressLEDs = map(printer_state.download_progress, 0, 100, 0, settings.led_count);
-		
-		if (progressLEDs > 0) {
-			unsigned long cycleTime = (progressLEDs * 80) + 2500;
-			unsigned long timeInCurrentCycle = 0;
-			
-			if (download_head_cycle_start > 0) {
-				timeInCurrentCycle = currentTime - download_head_cycle_start;
-			}
-			
-			if (download_head_cycle_start == 0 || timeInCurrentCycle >= (progressLEDs * 80)) {
-				download_head_cycle_start = currentTime;
-			}
-		} else {
-			download_head_cycle_start = 0;
-		}
-		
-		last_download_progress = printer_state.download_progress;
-	}
-	
-	int progressLEDs = map(printer_state.download_progress, 0, 100, 0, settings.led_count);
-	uint32_t downloadColor = getStateColor(2);
-	int direction = settings.download_direction;
-	
-	for (int i = 0; i < progressLEDs; i++) {
-		int ledIndex = (direction > 0) ? i : (settings.led_count - 1 - i);
-		strip.setPixelColor(ledIndex, downloadColor);
-	}
-	
-	if (progressLEDs > 0) {
-		int headSpeed = 80 - (progressLEDs * 1);
-		if (headSpeed < 30) headSpeed = 30;
-		if (headSpeed > 80) headSpeed = 80;
-		
-		unsigned long cycleTime = (progressLEDs * headSpeed) + 2500;
-		unsigned long timeInCycle = 0;
-		if (download_head_cycle_start > 0) {
-			timeInCycle = (millis() - download_head_cycle_start) % cycleTime;
-		}
-		
-		unsigned long movementTime = progressLEDs * headSpeed;
-		
-		if (timeInCycle < movementTime) {
-			int headPos = (timeInCycle / headSpeed) % progressLEDs;
-			int ledIndex;
-			if (direction > 0) {
-				ledIndex = headPos;
-			} else {
-				int reversedProgressStart = settings.led_count - progressLEDs;
-				ledIndex = reversedProgressStart + (progressLEDs - 1 - headPos);
-			}
-			
-			uint8_t brightness = settings.night_mode_enabled ? settings.night_mode_brightness : settings.global_brightness;
-			uint8_t headBrightness = brightness;
-			strip.setPixelColor(ledIndex, strip.Color(headBrightness, headBrightness, headBrightness));
-		}
-	}
-	
-	if (progressLEDs > 5) {
-		uint8_t brightness = settings.night_mode_enabled ? settings.night_mode_brightness : settings.global_brightness;
-		int sparkle1 = (millis() / 200) % progressLEDs;
-		int sparkle2 = (millis() / 300 + 10) % progressLEDs;
-		
-		uint8_t sparkle1Brightness = (150 * brightness) / 255;
-		uint8_t sparkle2Brightness = (100 * brightness) / 255;
-		
-		strip.setPixelColor(sparkle1, strip.Color(sparkle1Brightness, sparkle1Brightness, 255 * brightness / 255));
-		strip.setPixelColor(sparkle2, strip.Color(sparkle2Brightness, sparkle2Brightness, 255 * brightness / 255));
-	}
+  static float headPos = 0;
+  static int headDir = 1;
+  static unsigned long headLastMs = 0;
+
+  const int ledCount = settings.led_count;
+  int progressLEDs = map(printer_state.download_progress, 0, 100, 0, ledCount);
+  progressLEDs = constrain(progressLEDs, 0, ledCount);
+  const int direction = settings.download_direction;
+  const uint32_t downloadColor = getStateColor(LED_STATE_DOWNLOAD);
+
+  for (int i = 0; i < progressLEDs; i++) {
+    int ledIndex = (direction > 0) ? i : (ledCount - 1 - i);
+    strip.setPixelColor(ledIndex, downloadColor);
+  }
+
+  if (progressLEDs <= 0) {
+    headPos = 0;
+    headDir = 1;
+    headLastMs = millis();
+    return;
+  }
+
+  int headSpeed = constrain(80 - progressLEDs, 30, 80);
+  advanceMovingHead_(headPos, headDir, progressLEDs, millis(), headLastMs, headSpeed);
+  const int headPosI = constrain((int) (headPos + 0.5f), 0, progressLEDs - 1);
+  const int headIndex = headLedIndex_(headPosI, progressLEDs, ledCount, direction);
+  const uint8_t brightness = settings.night_mode_enabled ? settings.night_mode_brightness : settings.global_brightness;
+  strip.setPixelColor(headIndex, strip.Color(brightness, brightness, brightness));
+
+  if (progressLEDs > 5) {
+    int sparkle1 = (millis() / 250) % progressLEDs;
+    int sparkle2 = (millis() / 370 + 7) % progressLEDs;
+    uint8_t sparkle1Brightness = (150 * brightness) / 255;
+    uint8_t sparkle2Brightness = (100 * brightness) / 255;
+    strip.setPixelColor(headLedIndex_(sparkle1, progressLEDs, ledCount, direction),
+                        strip.Color(sparkle1Brightness, sparkle1Brightness, 255 * brightness / 255));
+    strip.setPixelColor(headLedIndex_(sparkle2, progressLEDs, ledCount, direction),
+                        strip.Color(sparkle2Brightness, sparkle2Brightness, 255 * brightness / 255));
+  }
 }
 
 void showPrintingProgress() {
-	if (printer_state.progress != last_print_progress) {
-		unsigned long currentTime = millis();
-		float exactProgress = (float)printer_state.progress / 100.0 * settings.led_count;
-		int fullLEDs = (int)exactProgress;
-		float partialBrightness = exactProgress - fullLEDs;
-		int totalLitArea = fullLEDs + (partialBrightness > 0.5 ? 1 : 0);
-		
-		if (totalLitArea > 0) {
-			unsigned long cycleTime = (totalLitArea * 80) + 2500;
-			unsigned long timeInCurrentCycle = 0;
-			
-			if (printing_head_cycle_start > 0) {
-				timeInCurrentCycle = currentTime - printing_head_cycle_start;
-			}
-			
-			if (printing_head_cycle_start == 0 || timeInCurrentCycle >= (totalLitArea * 80)) {
-				printing_head_cycle_start = currentTime;
-			}
-		} else {
-			printing_head_cycle_start = 0;
-		}
-		
-		last_print_progress = printer_state.progress;
-	}
-	
-	float exactProgress = (float)printer_state.progress / 100.0 * settings.led_count;
-	int fullLEDs = (int)exactProgress;
-	float partialBrightness = exactProgress - fullLEDs;
-	int direction = settings.printing_direction;
-	
-	uint32_t printingColor = getStateColor(1);
-	
-	for (int i = 0; i < settings.led_count; i++) {
-		int ledIndex = (direction > 0) ? i : (settings.led_count - 1 - i);
-		
-		if (i < fullLEDs) {
-			strip.setPixelColor(ledIndex, printingColor);
-		} else if (i == fullLEDs && partialBrightness > 0) {
-			uint8_t r = ((printingColor >> 16) & 0xFF) * partialBrightness;
-			uint8_t g = ((printingColor >> 8) & 0xFF) * partialBrightness;
-			uint8_t b = (printingColor & 0xFF) * partialBrightness;
-			strip.setPixelColor(ledIndex, strip.Color(r, g, b));
-		} else {
-			strip.setPixelColor(ledIndex, strip.Color(0, 0, 0));
-		}
-	}
-	
-	if (fullLEDs > 0) {
-		int totalLitArea = fullLEDs + (partialBrightness > 0.5 ? 1 : 0);
-		
-		int headSpeed = 80 - (totalLitArea * 1);
-		if (headSpeed < 30) headSpeed = 30;
-		if (headSpeed > 80) headSpeed = 80;
-		
-		unsigned long cycleTime = (totalLitArea * headSpeed) + 2500;
-		unsigned long timeInCycle = 0;
-		if (printing_head_cycle_start > 0) {
-			timeInCycle = (millis() - printing_head_cycle_start) % cycleTime;
-		}
-		
-		unsigned long movementTime = totalLitArea * headSpeed;
-		
-		if (timeInCycle < movementTime) {
-			int headPos = (timeInCycle / headSpeed) % totalLitArea;
-			int ledIndex;
-			if (direction > 0) {
-				ledIndex = headPos;
-			} else {
-				int reversedProgressStart = settings.led_count - totalLitArea;
-				ledIndex = reversedProgressStart + (totalLitArea - 1 - headPos);
-			}
-			
-			uint8_t brightness = settings.night_mode_enabled ? settings.night_mode_brightness : settings.global_brightness;
-			strip.setPixelColor(ledIndex, strip.Color(brightness, brightness, brightness));
-		}
-	}
+  static float headPos = 0;
+  static int headDir = 1;
+  static unsigned long headLastMs = 0;
+
+  const int ledCount = settings.led_count;
+  const int progress = constrain(printer_state.progress, 0, 100);
+  const float exactProgress = (float) progress / 100.0f * ledCount;
+  const int fullLEDs = (int) exactProgress;
+  const float partialBrightness = exactProgress - fullLEDs;
+  const int direction = settings.printing_direction;
+  const uint32_t printingColor = getStateColor(LED_STATE_PRINTING);
+
+  for (int i = 0; i < ledCount; i++) {
+    int ledIndex = (direction > 0) ? i : (ledCount - 1 - i);
+    if (i < fullLEDs) {
+      strip.setPixelColor(ledIndex, printingColor);
+    } else if (i == fullLEDs && partialBrightness > 0.0f) {
+      uint8_t r = ((printingColor >> 16) & 0xFF) * partialBrightness;
+      uint8_t g = ((printingColor >> 8) & 0xFF) * partialBrightness;
+      uint8_t b = (printingColor & 0xFF) * partialBrightness;
+      strip.setPixelColor(ledIndex, strip.Color(r, g, b));
+    } else {
+      strip.setPixelColor(ledIndex, strip.Color(0, 0, 0));
+    }
+  }
+
+  int totalLitArea = fullLEDs + (partialBrightness > 0.5f ? 1 : 0);
+  totalLitArea = constrain(totalLitArea, 0, ledCount);
+  if (totalLitArea <= 0) {
+    headPos = 0;
+    headDir = 1;
+    headLastMs = millis();
+    return;
+  }
+
+  int headSpeed = constrain(80 - totalLitArea, 30, 80);
+  advanceMovingHead_(headPos, headDir, totalLitArea, millis(), headLastMs, headSpeed);
+  const int headPosI = constrain((int) (headPos + 0.5f), 0, totalLitArea - 1);
+  const int headIndex = headLedIndex_(headPosI, totalLitArea, ledCount, direction);
+  const uint8_t brightness = settings.night_mode_enabled ? settings.night_mode_brightness : settings.global_brightness;
+  strip.setPixelColor(headIndex, strip.Color(brightness, brightness, brightness));
 }
 
 void showPausedState() {
