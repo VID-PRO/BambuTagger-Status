@@ -125,12 +125,16 @@ void loadSettings() {
 
   copyField(settings.wifi_ssid, sizeof(settings.wifi_ssid), doc["wifi_ssid"] | "");
   copyField(settings.wifi_password, sizeof(settings.wifi_password), doc["wifi_password"] | "");
-  copyField(settings.hostname, sizeof(settings.hostname), doc["hostname"] | "bambuled");
+  // Migrate the old default network name and hotspot credentials.
+  bool apMigrated = false;
+  copyField(settings.hostname, sizeof(settings.hostname), doc["hostname"] | "BambuTagger-Status");
+  if (strcmp(settings.hostname, "bambuled") == 0) {
+    copyField(settings.hostname, sizeof(settings.hostname), "BambuTagger-Status");
+    apMigrated = true;
+  }
   settings.ap_always_on = doc["ap_always_on"] | false;
   copyField(settings.ap_ssid, sizeof(settings.ap_ssid), doc["ap_ssid"] | "BambuTagger-Status");
   copyField(settings.ap_password, sizeof(settings.ap_password), doc["ap_password"] | "987654321");
-  // Migrate the old default hotspot credentials from earlier builds.
-  bool apMigrated = false;
   if (strcmp(settings.ap_ssid, "BambuLED") == 0) {
     copyField(settings.ap_ssid, sizeof(settings.ap_ssid), "BambuTagger-Status");
     apMigrated = true;

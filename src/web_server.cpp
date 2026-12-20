@@ -621,9 +621,6 @@ void handlePutWifi() {
       if (!validHostname(hn))
         return sendError(400, "Ungültiger Hostname: 3–31 Zeichen, Buchstaben/Ziffern/Bindestriche, Beginn mit Buchstabe.");
       copyStr(settings.hostname, sizeof(settings.hostname), hn);
-      for (char *p = settings.hostname; *p; p++) {
-        if (*p >= 'A' && *p <= 'Z') *p = (char) (*p - 'A' + 'a');
-      }
       changed = true;
     }
   }

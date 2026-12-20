@@ -71,7 +71,7 @@ struct LEDSettings {
   // WiFi credentials (empty until configured via the web UI / hotspot)
   char wifi_ssid[33] = "";
   char wifi_password[65] = "";
-  char hostname[32] = "bambuled";
+  char hostname[32] = "BambuTagger-Status";
 
   // Fallback hotspot (active when WiFi fails, or always when ap_always_on)
   bool ap_always_on = false;

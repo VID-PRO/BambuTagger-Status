@@ -280,6 +280,7 @@ bool connectToWiFi() {
   }
 
   Serial.printf("[I] Connecting to WiFi: %s\n", wifiSSID);
+  if (strlen(settings.hostname) > 0) WiFi.setHostname(settings.hostname);
   if (!settings.ap_always_on) {
     WiFi.disconnect(true);
     WiFi.mode(WIFI_OFF);
@@ -329,6 +330,7 @@ void setup_wifi() {
   WiFi.persistent(false);
   WiFi.setAutoReconnect(false);
   WiFi.setSleep(false);
+  if (strlen(settings.hostname) > 0) WiFi.setHostname(settings.hostname);
 
   bool hasSavedCredentials = strlen(settings.wifi_ssid) > 0;
   wifi_failure_count = 0;

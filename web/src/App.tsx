@@ -105,7 +105,7 @@ function ConnectModal({ open, onClose }: { open: boolean; onClose: () => void })
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    if (open) setUrl(k.mode === 'remote' && k.backend ? k.backend.baseUrl : 'http://bambuled.local');
+    if (open) setUrl(k.mode === 'remote' && k.backend ? k.backend.baseUrl : 'http://bambutagger-status.local');
   }, [open, k.mode, k.backend]);
 
   const connect = async () => {
@@ -141,7 +141,7 @@ function ConnectModal({ open, onClose }: { open: boolean; onClose: () => void })
       }
     >
       <p className="card-text">
-        Öffne die Web-Oberfläche normalerweise direkt vom Gerät (<code>http://bambuled.local</code> oder die IP-Adresse). Diese Demo-Oberfläche kann sich aber auch aus dem Browser mit einem Gerät im selben Netzwerk verbinden.
+        Öffne die Web-Oberfläche normalerweise direkt vom Gerät (<code>http://BambuTagger-Status.local</code> oder die IP-Adresse). Diese Demo-Oberfläche kann sich aber auch aus dem Browser mit einem Gerät im selben Netzwerk verbinden.
       </p>
       <TextField
         label="Adresse der Statusleuchte"

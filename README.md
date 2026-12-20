@@ -82,7 +82,7 @@ Die fertige Firmware liegt unter `.pio/build/esp32s3/firmware.bin`. Der erste Fl
    - **Adresse:** `http://192.168.4.1`
 2. Mit Smartphone oder PC verbinden und die Seite öffnen (Captive Portal leitet meist automatisch weiter).
 3. **Netzwerk:** Heim-WLAN (2,4 GHz) auswählen, Passwort eingeben, speichern. Das Gerät startet neu.
-4. Danach ist es unter `http://bambuled.local` (Hostname im Netzwerk-Tab änderbar) oder seiner IP-Adresse erreichbar.
+4. Danach ist es unter `http://BambuTagger-Status.local` (Hostname im Netzwerk-Tab änderbar) oder seiner IP-Adresse erreichbar.
 5. **Drucker:** Auf der Seite *Drucker* den Modus wählen:
    - **Lokal (LAN):** IP-Adresse/Hostname, Seriennummer und 8-stelligen Zugangscode (LAN-Only-Modus) eintragen. Die Kommunikation bleibt komplett im lokalen Netz.
    - **Global (Cloud):** Bambu-Labor E-Mail, MakerWorld-Benutzername und Seriennummer eintragen, anmelden, ggf. E-Mail-Code bestätigen, danach „Speichern & verbinden“.
@@ -102,7 +102,7 @@ Fällt das Heim-WLAN aus, öffnet die Statusleuchte automatisch wieder ihren Hot
 | **Netzwerk** | WLAN-Scan und -Wechsel, Hostname (mDNS), Hotspot-Einstellungen und Status |
 | **Firmware** | Geräteinfo, RAM/PSRAM/App-Partition, OTA-Upload mit Fortschritt, Systemprotokoll, Neustart, Werkseinstellungen |
 
-Rechts (bzw. mobil über den Button **Vorschau**) zeigt die **Live-Vorschau** den LED-Streifen mit dem aktuellen oder einem gewählten Testzustand. Über **Gerät verbinden** in der Seitenleiste kann sich die geöffnete Demo-Seite auch mit einer echten Statusleuchte im selben Netzwerk verbinden (`http://bambuled.local`).
+Rechts (bzw. mobil über den Button **Vorschau**) zeigt die **Live-Vorschau** den LED-Streifen mit dem aktuellen oder einem gewählten Testzustand. Über **Gerät verbinden** in der Seitenleiste kann sich die geöffnete Demo-Seite auch mit einer echten Statusleuchte im selben Netzwerk verbinden (`http://BambuTagger-Status.local`).
 
 Ohne erreichbares Gerät startet die Web-App automatisch im **Demo-Modus** (`http://…/?demo=1` erzwingt ihn). Dort werden alle Seiten und die LED-Vorschau mit einem simulierten Drucker getestet.
 
@@ -208,7 +208,7 @@ Die Firmware basiert auf der Logik des ursprünglichen **BambuLED** (LED-Animati
 - **Falsche Farben / Reihenfolge:** Es wird `NEO_GRB + NEO_KHZ800` verwendet (WS2812B). Bei anderen Chips ggf. LED-Typ in `LEDAnimations.cpp` anpassen.
 - **Drucker bleibt „Verbinde …“:** IP, Seriennummer und Zugangscode prüfen; der Drucker muss im LAN-Only-Modus erreichbar sein. Bei Global-Modus zuerst anmelden, dann „Speichern & verbinden“ (Neustart).
 - **WLAN wird nicht gefunden:** Nur 2,4 GHz wird unterstützt. Hotspot-Fallback nutzen und im Netzwerk-Tab wechseln.
-- **Gerät nicht unter `bambuled.local` erreichbar:** IP-Adresse direkt verwenden; Hostname muss 3–31 Zeichen lang sein und mit einem Buchstaben beginnen.
+- **Gerät nicht unter `BambuTagger-Status.local` erreichbar:** IP-Adresse direkt verwenden; Hostname muss 3–31 Zeichen lang sein und mit einem Buchstaben beginnen.
 - **Firmware-Update:** Nur `.bin`-Dateien bis 1,5 MB über die Firmware-Seite hochladen; während des Updates nicht vom Strom trennen.
 
 ---

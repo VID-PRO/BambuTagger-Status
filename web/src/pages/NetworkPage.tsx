@@ -224,9 +224,9 @@ export function NetworkPage() {
           <TextField
             label="Hostname"
             value={hostname}
-            onChange={(e) => setHostname(e.target.value.toLowerCase())}
+            onChange={(e) => setHostname(e.target.value)}
             error={hostTouched ? hostError : undefined}
-            hint={`Aufrufbar unter http://${hostname || 'bambuled'}.local`}
+            hint={`Aufrufbar unter http://${hostname || 'BambuTagger-Status'}.local`}
             autoComplete="off"
             spellCheck={false}
           />

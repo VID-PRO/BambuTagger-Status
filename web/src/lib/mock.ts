@@ -77,7 +77,7 @@ function defaultConfig(): ConfigResponse {
     wifi: {
       ssid: 'Demo-WLAN',
       passSet: true,
-      hostname: 'bambuled',
+      hostname: 'BambuTagger-Status',
       apAlwaysOn: false,
       apSsid: 'BambuTagger-Status',
       apPassSet: true,
@@ -261,7 +261,7 @@ export class MockBackend implements Backend {
     const w = this.config.wifi;
     if (update.ssid) w.ssid = update.ssid;
     if (update.pass) w.passSet = true;
-    if (update.hostname) w.hostname = update.hostname.toLowerCase();
+    if (update.hostname) w.hostname = update.hostname;
     this.addLog('I', `WLAN-Konfiguration gespeichert (${w.ssid})`);
     await new Promise<void>((r) => window.setTimeout(r, 150));
     return { config: await this.getConfig(), rebootRequired: true };
