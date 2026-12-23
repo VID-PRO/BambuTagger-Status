@@ -5,8 +5,12 @@
 #include <Arduino.h>
 
 // Hardware definitions
+#ifndef LED_PIN
 #define LED_PIN 16
+#endif
+#ifndef LED_COUNT
 #define LED_COUNT 26
+#endif
 
 // Animation timing
 extern const unsigned long ANIMATION_INTERVAL;

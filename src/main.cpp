@@ -25,10 +25,7 @@ void setup() {
   logAdd('I', "%s %s (web %s)", STATUS_NAME, STATUS_VERSION, WEB_BUILD_ID);
   Serial.printf("\n=== %s %s ===\n", STATUS_NAME, STATUS_VERSION);
 
-  if (!LittleFS.begin(true)) {
-    LOG_E("LittleFS initialization failed");
-  }
-
+  settingsStorageInit();
   loadSettings();
   LOG_I("Settings loaded (LEDs: %d on GPIO %d, MQTT: %s)", settings.led_count, settings.led_pin,
         settings.mqtt_mode_global ? "global" : "local");

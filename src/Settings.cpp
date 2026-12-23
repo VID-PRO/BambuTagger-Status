@@ -2,8 +2,52 @@
 
 #include <ArduinoJson.h>
 #include <LittleFS.h>
+#include <Preferences.h>
+#include <nvs_flash.h>
+#include <esp_partition.h>
 
 LEDSettings settings;
+
+namespace {
+
+constexpr const char *NVS_NS = "btstatus";
+bool s_littleFs = false;
+
+const char *tokenKey(const char *filename) {
+  if (strstr(filename, "access") != nullptr) return "access_token";
+  if (strstr(filename, "refresh") != nullptr) return "refresh_token";
+  return "token";
+}
+
+}  // namespace
+
+// Use LittleFS when the flashed partition table has a SPIFFS/LittleFS data
+// partition (native BambuTagger-Status layout). When the firmware runs on the
+// stock BIQU Panda Status partition table (no data/SPIFFS partition, only NVS),
+// transparently fall back to NVS Preferences so WiFi/hostname/settings persist.
+void settingsStorageInit() {
+  const esp_partition_t *fsPart =
+      esp_partition_find_first(ESP_PARTITION_TYPE_DATA, ESP_PARTITION_SUBTYPE_DATA_SPIFFS, nullptr);
+  if (fsPart != nullptr) {
+    s_littleFs = LittleFS.begin(true);
+    if (s_littleFs) return;
+  }
+
+  // Check whether our fallback namespace already exists before touching NVS.
+  bool haveNs = false;
+  {
+    Preferences probe;
+    haveNs = probe.begin(NVS_NS, true);
+    if (haveNs) probe.end();
+  }
+  if (!haveNs) {
+    // Stock Panda Status firmware keeps its own keys in NVS; reclaim the
+    // small NVS partition once for our settings/token namespace.
+    nvs_flash_erase();
+    nvs_flash_init();
+  }
+  Serial.println("[I] Storage: LittleFS partition not found, using NVS fallback");
+}
 
 static void copyField(char *dst, size_t dstLen, const char *value) {
   if (value == nullptr) value = "";
@@ -64,40 +108,70 @@ void saveSettings() {
   doc["remote_username"] = settings.remote_username;
   doc["remote_password"] = settings.remote_password;
 
-  File file = LittleFS.open("/settings.json", "w");
-  if (!file) {
-    Serial.println("[W] Failed to open settings file for writing");
-    return;
+  String json;
+  serializeJson(doc, json);
+  if (s_littleFs) {
+    File file = LittleFS.open("/settings.json", "w");
+    if (!file) {
+      Serial.println("[W] Failed to open settings file for writing");
+      return;
+    }
+    file.print(json);
+    file.close();
+  } else {
+    Preferences prefs;
+    if (!prefs.begin(NVS_NS, false)) {
+      Serial.println("[W] Failed to open NVS settings namespace");
+      return;
+    }
+    size_t n = prefs.putString("settings", json);
+    prefs.end();
+    if (n == 0) {
+      Serial.println("[W] Failed to write settings to NVS");
+      return;
+    }
   }
-  serializeJson(doc, file);
-  file.close();
   Serial.println("[I] Settings saved");
 }
 
 void loadSettings() {
-  if (!LittleFS.exists("/settings.json")) {
-    Serial.println("[I] Settings file not found, using defaults");
-    saveSettings();
-    return;
-  }
-
-  File file = LittleFS.open("/settings.json", "r");
-  if (!file) {
-    Serial.println("[W] Failed to open settings file");
-    return;
+  String json;
+  if (s_littleFs) {
+    if (!LittleFS.exists("/settings.json")) {
+      Serial.println("[I] Settings file not found, using defaults");
+      saveSettings();
+      return;
+    }
+    File file = LittleFS.open("/settings.json", "r");
+    if (!file) {
+      Serial.println("[W] Failed to open settings file");
+      return;
+    }
+    json = file.readString();
+    file.close();
+  } else {
+    Preferences prefs;
+    if (prefs.begin(NVS_NS, true)) {
+      json = prefs.getString("settings", "");
+      prefs.end();
+    }
+    if (json.length() == 0) {
+      Serial.println("[I] NVS settings not found, using defaults");
+      saveSettings();
+      return;
+    }
   }
 
   DynamicJsonDocument doc(4096);
-  DeserializationError error = deserializeJson(doc, file);
-  file.close();
+  DeserializationError error = deserializeJson(doc, json);
   if (error) {
     Serial.printf("[W] Failed to parse settings: %s - using defaults\n", error.c_str());
     saveSettings();
     return;
   }
 
-  settings.led_count = doc["led_count"] | 26;
-  settings.led_pin = doc["led_pin"] | 16;
+  settings.led_count = doc["led_count"] | DEFAULT_LED_COUNT;
+  settings.led_pin = doc["led_pin"] | DEFAULT_LED_PIN;
 
   JsonArray colors = doc["colors"];
   if (colors.size() >= LED_STATE_COUNT) {
@@ -168,36 +242,66 @@ void loadSettings() {
 }
 
 void resetSettings() {
-  if (LittleFS.exists("/settings.json")) LittleFS.remove("/settings.json");
+  if (s_littleFs) {
+    if (LittleFS.exists("/settings.json")) LittleFS.remove("/settings.json");
+  } else {
+    Preferences prefs;
+    if (prefs.begin(NVS_NS, false)) {
+      prefs.clear();
+      prefs.end();
+    }
+  }
   deleteTokenFromSPIFFS("/access_token.txt");
   deleteTokenFromSPIFFS("/refresh_token.txt");
   settings = LEDSettings();
 }
 
 bool saveTokenToSPIFFS(const char *filename, const String &token) {
-  File file = LittleFS.open(filename, "w");
-  if (!file) {
-    Serial.printf("[W] Failed to open %s for writing\n", filename);
-    return false;
+  if (s_littleFs) {
+    File file = LittleFS.open(filename, "w");
+    if (!file) {
+      Serial.printf("[W] Failed to open %s for writing\n", filename);
+      return false;
+    }
+    file.print(token);
+    file.close();
+    return true;
   }
-  file.print(token);
-  file.close();
-  return true;
+  Preferences prefs;
+  if (!prefs.begin(NVS_NS, false)) return false;
+  size_t n = prefs.putString(tokenKey(filename), token);
+  prefs.end();
+  return n > 0;
 }
 
 String loadTokenFromSPIFFS(const char *filename) {
-  if (!LittleFS.exists(filename)) return "";
-  File file = LittleFS.open(filename, "r");
-  if (!file) return "";
-  String token;
-  token.reserve(file.size() + 1);
-  while (file.available()) token += (char) file.read();
-  file.close();
+  if (s_littleFs) {
+    if (!LittleFS.exists(filename)) return "";
+    File file = LittleFS.open(filename, "r");
+    if (!file) return "";
+    String token;
+    token.reserve(file.size() + 1);
+    while (file.available()) token += (char) file.read();
+    file.close();
+    return token;
+  }
+  Preferences prefs;
+  if (!prefs.begin(NVS_NS, true)) return "";
+  String token = prefs.getString(tokenKey(filename), "");
+  prefs.end();
   return token;
 }
 
 void deleteTokenFromSPIFFS(const char *filename) {
-  if (LittleFS.exists(filename)) LittleFS.remove(filename);
+  if (s_littleFs) {
+    if (LittleFS.exists(filename)) LittleFS.remove(filename);
+    return;
+  }
+  Preferences prefs;
+  if (prefs.begin(NVS_NS, false)) {
+    prefs.remove(tokenKey(filename));
+    prefs.end();
+  }
 }
 
 void saveAccessToken(const String &token) { saveTokenToSPIFFS("/access_token.txt", token); }

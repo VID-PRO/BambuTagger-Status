@@ -82,6 +82,7 @@ Alle Aufnahmen stammen aus dem Demo-Modus (`?demo=1`) der eingebetteten Web-Ober
 | Bauteil | Empfehlung |
 | --- | --- |
 | MCU | ESP32-S3 mit **4 MB Flash** (Standard); 8- oder 16-MB-Module funktionieren ebenfalls, Arduino-Framework |
+| BIQU Panda Status | ESP32-C3-MINI, 4 MB Flash, 25 LEDs an GPIO 5: Build-Umgebung `panda_status` (`pio run -e panda_status`) |
 | LED-Streifen | WS2812B / NeoPixel, 5 V, Standard **26 LEDs** |
 | LED-Daten | Standard **GPIO 16** (im Web-UI änderbar) |
 | Stromversorgung | 5-V-Netzteil passend zur LED-Anzahl (bis zu 60 mA pro LED bei voller Weißlast) |
@@ -116,13 +117,17 @@ python scripts/embed_web.py     # erzeugt src/web_assets.h und src/web_assets.cp
 # 2. Firmware bauen
 pio run -e esp32s3
 
+# Alternativ fuer BIQU / BIGTREETECH Panda Status (ESP32-C3, 25 LEDs an GPIO 5)
+pio run -e panda_status
+
 # 3. Per USB flashen (Port anpassen)
 pio run -e esp32s3 -t upload --upload-port COM5
+pio run -e panda_status -t upload --upload-port COM5
 ```
 
 Die fertige Firmware liegt unter `.pio/build/esp32s3/firmware.bin`. Der erste Flash erfolgt per USB, spätere Updates per **OTA** in der Weboberfläche (Seite *Firmware*).
 
-Bei jedem neuen GitHub-Release (veröffentlichtes Release oder manuell gestarteter Workflow *Release Firmware*) baut GitHub Actions die Firmware und hängt das Factory-Image `BambuTagger-Status.bin` an das Release an. Das Image enthält Bootloader, Partitionstabelle, OTA-Daten und App und wird ab Adresse `0x0` per USB geflasht:
+Bei jedem neuen GitHub-Release (veröffentlichtes Release oder manuell gestarteter Workflow *Release Firmware*) baut GitHub Actions die Firmwaren und hängt die Factory-Images `BambuTagger-Status.bin` (ESP32-S3) sowie `BambuTagger-Status-Biqu.bin` (BIQU Panda Status, ESP32-C3) an das Release an. Die Factory-Images enthalten Bootloader, Partitionstabelle, OTA-Daten und App und werden ab Adresse `0x0` per USB geflasht. Für OTA-Updates über die Weboberfläche werden zusätzlich `firmware.bin` (ESP32-S3) und `firmware-biqu.bin` (BIQU Panda Status) veröffentlicht:
 
 ```bash
 esptool.py --chip esp32s3 --port COM5 --baud 460800 write_flash 0x0 BambuTagger-Status.bin

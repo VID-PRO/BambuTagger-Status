@@ -878,6 +878,11 @@ static bool releaseVerNewer(const String &a, const String &b) {
 
 static GhReleaseInfo ghFetchLatestRelease() {
   GhReleaseInfo r;
+#if defined(STATUS_HW_BIQU)
+  static const char *fwAsset = "firmware-biqu.bin";
+#else
+  static const char *fwAsset = "firmware.bin";
+#endif
   if (WiFi.status() != WL_CONNECTED) {
     r.error = "Keine WLAN-Verbindung.";
     return r;
@@ -920,14 +925,14 @@ static GhReleaseInfo ghFetchLatestRelease() {
   }
   for (JsonObject asset : doc["assets"].as<JsonArray>()) {
     String name = asset["name"] | "";
-    if (name == "firmware.bin") {
+    if (name == fwAsset) {
       r.url = asset["browser_download_url"] | "";
       r.size = asset["size"] | 0;
       break;
     }
   }
   if (!r.url.length()) {
-    r.error = "Release enthält keine firmware.bin.";
+    r.error = String("Release enthaelt keine ") + fwAsset + ".";
     return r;
   }
   String cur = STATUS_VERSION;

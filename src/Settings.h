@@ -3,6 +3,13 @@
 
 #include <Arduino.h>
 
+#ifndef DEFAULT_LED_COUNT
+#define DEFAULT_LED_COUNT 26
+#endif
+#ifndef DEFAULT_LED_PIN
+#define DEFAULT_LED_PIN 16
+#endif
+
 // LED state slots, in the order used by LEDAnimations.cpp.
 enum LedStateIndex : uint8_t {
   LED_STATE_IDLE = 0,
@@ -23,8 +30,8 @@ enum LedStateIndex : uint8_t {
 // Settings structure (stored in LittleFS as /settings.json)
 struct LEDSettings {
   // Hardware settings
-  int led_count = 26;
-  int led_pin = 16;
+  int led_count = DEFAULT_LED_COUNT;
+  int led_pin = DEFAULT_LED_PIN;
 
   // Custom colors for the 12 printer states (RGB values 0-255)
   struct {
@@ -103,6 +110,7 @@ struct LEDSettings {
 extern LEDSettings settings;
 
 // Settings management functions
+void settingsStorageInit();
 void saveSettings();
 void loadSettings();
 void resetSettings();
