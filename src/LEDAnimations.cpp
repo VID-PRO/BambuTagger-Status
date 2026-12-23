@@ -77,9 +77,10 @@ uint32_t getStateColor(int stateIndex) {
 	return strip.Color(r, g, b);
 }
 
-// Moves the white head smoothly back and forth across the lit LEDs. Time-based
-// (not progress-change-based), so growing progress never makes the head jump.
-static void advanceMovingHead_(float &pos, int &dir, int count, unsigned long now, unsigned long &lastMs,
+// Moves the white head unidirectionally across the lit LEDs and wraps from the
+// end back to the start (same behaviour as the WebUI preview). Time-based (not
+// progress-change-based), so growing progress never makes the head jump.
+static void advanceMovingHead_(float &pos, int count, unsigned long now, unsigned long &lastMs,
                                int headSpeedMs) {
   float dt = lastMs == 0 ? 0.0f : (now - lastMs) / 1000.0f;
   lastMs = now;
@@ -88,16 +89,10 @@ static void advanceMovingHead_(float &pos, int &dir, int count, unsigned long no
     pos = 0;
     return;
   }
-  if (pos > count - 1) pos = count - 1;
   const float speed = 1000.0f / (float) max(headSpeedMs, 30);
-  pos += dir * speed * dt;
-  if (pos >= count - 1) {
-    pos = count - 1;
-    dir = -1;
-  } else if (pos <= 0) {
-    pos = 0;
-    dir = 1;
-  }
+  pos += speed * dt;
+  while (pos >= (float)count) pos -= (float)count;
+  if (pos < 0) pos = 0;
 }
 
 static int headLedIndex_(int headPos, int count, int ledCount, int direction) {
@@ -109,7 +104,6 @@ static int headLedIndex_(int headPos, int count, int ledCount, int direction) {
 
 void showDownloadProgress() {
   static float headPos = 0;
-  static int headDir = 1;
   static unsigned long headLastMs = 0;
 
   const int ledCount = settings.led_count;
@@ -125,14 +119,13 @@ void showDownloadProgress() {
 
   if (progressLEDs <= 0) {
     headPos = 0;
-    headDir = 1;
     headLastMs = millis();
     return;
   }
 
   int headSpeed = constrain(80 - progressLEDs, 30, 80);
-  advanceMovingHead_(headPos, headDir, progressLEDs, millis(), headLastMs, headSpeed);
-  const int headPosI = constrain((int) (headPos + 0.5f), 0, progressLEDs - 1);
+  advanceMovingHead_(headPos, progressLEDs, millis(), headLastMs, headSpeed);
+  const int headPosI = ((int) headPos) % progressLEDs;
   const int headIndex = headLedIndex_(headPosI, progressLEDs, ledCount, direction);
   const uint8_t brightness = settings.night_mode_enabled ? settings.night_mode_brightness : settings.global_brightness;
   strip.setPixelColor(headIndex, strip.Color(brightness, brightness, brightness));
@@ -151,7 +144,6 @@ void showDownloadProgress() {
 
 void showPrintingProgress() {
   static float headPos = 0;
-  static int headDir = 1;
   static unsigned long headLastMs = 0;
 
   const int ledCount = settings.led_count;
@@ -180,14 +172,13 @@ void showPrintingProgress() {
   totalLitArea = constrain(totalLitArea, 0, ledCount);
   if (totalLitArea <= 0) {
     headPos = 0;
-    headDir = 1;
     headLastMs = millis();
     return;
   }
 
   int headSpeed = constrain(80 - totalLitArea, 30, 80);
-  advanceMovingHead_(headPos, headDir, totalLitArea, millis(), headLastMs, headSpeed);
-  const int headPosI = constrain((int) (headPos + 0.5f), 0, totalLitArea - 1);
+  advanceMovingHead_(headPos, totalLitArea, millis(), headLastMs, headSpeed);
+  const int headPosI = ((int) headPos) % totalLitArea;
   const int headIndex = headLedIndex_(headPosI, totalLitArea, ledCount, direction);
   const uint8_t brightness = settings.night_mode_enabled ? settings.night_mode_brightness : settings.global_brightness;
   strip.setPixelColor(headIndex, strip.Color(brightness, brightness, brightness));
