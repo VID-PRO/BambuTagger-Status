@@ -50,42 +50,77 @@ jobs:
       - name: Embed web assets
         run: python scripts/embed_web.py
 
-      - name: Build firmware
+      - name: Build & create ESP32-S3 factory image
         run: |
           pio run -e esp32s3
-          pio run -e panda_status
-
-      - name: Create factory images (flash at 0x0)
-        run: |
           BOOT_APP0=$(find ~/.platformio/packages/framework-arduinoespressif32* \
             -path '*/tools/partitions/boot_app0.bin' 2>/dev/null | head -1)
           echo "boot_app0: $BOOT_APP0"
           test -n "$BOOT_APP0"
 
           mkdir -p dist
+          BUILD=.pio/build/esp32s3
+          if [ ! -f "$BUILD/bootloader.bin" ]; then
+            FW_PKG=""
+            for d in ~/.platformio/packages/framework-arduinoespressif32*; do
+              if [ -f "$d/tools/sdk/esp32s3/bin/bootloader_dio_80m.elf" ]; then FW_PKG="$d"; break; fi
+            done
+            test -n "$FW_PKG"
+            echo "Generating missing bootloader from $FW_PKG"
+            python -m esptool --chip esp32s3 elf2image \
+              --flash-mode dio --flash-freq 80m --flash-size 4MB \
+              -o "$BUILD/bootloader.bin" \
+              "$FW_PKG/tools/sdk/esp32s3/bin/bootloader_dio_80m.elf"
+          fi
+          ls -l "$BUILD/bootloader.bin" "$BUILD/partitions.bin" "$BUILD/firmware.bin"
+
           python -m esptool --chip esp32s3 merge-bin \
             -o dist/BambuTagger-Status.bin \
             --flash-mode dio --flash-freq 80m --flash-size 4MB \
-            0x1000  .pio/build/esp32s3/bootloader.bin \
-            0x8000  .pio/build/esp32s3/partitions.bin \
+            0x1000  "$BUILD/bootloader.bin" \
+            0x8000  "$BUILD/partitions.bin" \
             0xe000  "$BOOT_APP0" \
-            0x10000 .pio/build/esp32s3/firmware.bin
+            0x10000 "$BUILD/firmware.bin"
           ls -lh dist/BambuTagger-Status.bin
           sha256sum dist/BambuTagger-Status.bin
-          cp .pio/build/esp32s3/firmware.bin dist/firmware.bin
+          cp "$BUILD/firmware.bin" dist/firmware.bin
           ls -lh dist/firmware.bin
+
+      - name: Build & create BIQU Panda Status factory image
+        run: |
+          pio run -e panda_status
+          BOOT_APP0=$(find ~/.platformio/packages/framework-arduinoespressif32* \
+            -path '*/tools/partitions/boot_app0.bin' 2>/dev/null | head -1)
+          echo "boot_app0: $BOOT_APP0"
+          test -n "$BOOT_APP0"
+
+          mkdir -p dist
+          BUILD=.pio/build/panda_status
+          if [ ! -f "$BUILD/bootloader.bin" ]; then
+            FW_PKG=""
+            for d in ~/.platformio/packages/framework-arduinoespressif32*; do
+              if [ -f "$d/tools/sdk/esp32c3/bin/bootloader_dio_80m.elf" ]; then FW_PKG="$d"; break; fi
+            done
+            test -n "$FW_PKG"
+            echo "Generating missing bootloader from $FW_PKG"
+            python -m esptool --chip esp32c3 elf2image \
+              --flash-mode dio --flash-freq 80m --flash-size 4MB \
+              -o "$BUILD/bootloader.bin" \
+              "$FW_PKG/tools/sdk/esp32c3/bin/bootloader_dio_80m.elf"
+          fi
+          ls -l "$BUILD/bootloader.bin" "$BUILD/partitions.bin" "$BUILD/firmware.bin"
 
           # BIQU / BIGTREETECH Panda Status (ESP32-C3, bootloader at 0x0)
           python -m esptool --chip esp32c3 merge-bin \
             -o dist/BambuTagger-Status-Biqu.bin \
             --flash-mode dio --flash-freq 80m --flash-size 4MB \
-            0x0     .pio/build/panda_status/bootloader.bin \
-            0x8000  .pio/build/panda_status/partitions.bin \
+            0x0     "$BUILD/bootloader.bin" \
+            0x8000  "$BUILD/partitions.bin" \
             0xe000  "$BOOT_APP0" \
-            0x10000 .pio/build/panda_status/firmware.bin
+            0x10000 "$BUILD/firmware.bin"
           ls -lh dist/BambuTagger-Status-Biqu.bin
           sha256sum dist/BambuTagger-Status-Biqu.bin
-          cp .pio/build/panda_status/firmware.bin dist/firmware-biqu.bin
+          cp "$BUILD/firmware.bin" dist/firmware-biqu.bin
           ls -lh dist/firmware-biqu.bin
 
       - name: Upload workflow artifact
