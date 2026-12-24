@@ -77,75 +77,66 @@ uint32_t getStateColor(int stateIndex) {
 	return strip.Color(r, g, b);
 }
 
-// Moves the white head unidirectionally across the lit LEDs and wraps from the
-// end back to the start (same behaviour as the WebUI preview). Time-based (not
-// progress-change-based), so growing progress never makes the head jump.
-static void advanceMovingHead_(float &pos, int count, unsigned long now, unsigned long &lastMs,
-                               int headSpeedMs) {
-  float dt = lastMs == 0 ? 0.0f : (now - lastMs) / 1000.0f;
-  lastMs = now;
-  if (dt > 0.2f) dt = 0.2f;
-  if (count <= 1) {
-    pos = 0;
-    return;
-  }
-  const float speed = 1000.0f / (float) max(headSpeedMs, 30);
-  pos += speed * dt;
-  while (pos >= (float)count) pos -= (float)count;
-  if (pos < 0) pos = 0;
+// Subtle brightness wave travelling along the lit progress bar in progress
+// direction (same behaviour as the WebUI preview). Time-based, so growing
+// progress never makes the wave jump.
+static const float PROGRESS_WAVE_FREQ = 0.85f;
+static const float PROGRESS_WAVE_SPEED = 2.8f;
+
+static uint32_t applyWaveToColor_(uint32_t color, float factor) {
+  if (factor < 0.0f) factor = 0.0f;
+  if (factor > 1.0f) factor = 1.0f;
+  uint8_t r = (uint8_t) (((color >> 16) & 0xFF) * factor + 0.5f);
+  uint8_t g = (uint8_t) (((color >> 8) & 0xFF) * factor + 0.5f);
+  uint8_t b = (uint8_t) ((color & 0xFF) * factor + 0.5f);
+  return strip.Color(r, g, b);
 }
 
-static int headLedIndex_(int headPos, int count, int ledCount, int direction) {
-  if (headPos < 0) headPos = 0;
-  if (headPos > count - 1) headPos = count - 1;
-  if (direction > 0) return headPos;
-  return ledCount - count + (count - 1 - headPos);
+static float progressWaveFactor_(int progressPos, unsigned long now) {
+  // Wrap at one full wave period (2*pi / 2.8 ~= 2.244 s) to keep the float phase small.
+  const float phase = (float) progressPos * PROGRESS_WAVE_FREQ
+                      - (float) (now % 2244UL) * (PROGRESS_WAVE_SPEED / 1000.0f);
+  const float wave = 0.5f + 0.5f * sinf(phase);
+  return 0.30f + 0.70f * wave;
+}
+
+static int progressLedIndex_(int progressPos, int count, int ledCount, int direction) {
+  if (progressPos < 0) progressPos = 0;
+  if (progressPos > count - 1) progressPos = count - 1;
+  if (direction > 0) return progressPos;
+  return ledCount - count + (count - 1 - progressPos);
 }
 
 void showDownloadProgress() {
-  static float headPos = 0;
-  static unsigned long headLastMs = 0;
-
   const int ledCount = settings.led_count;
   int progressLEDs = map(printer_state.download_progress, 0, 100, 0, ledCount);
   progressLEDs = constrain(progressLEDs, 0, ledCount);
   const int direction = settings.download_direction;
   const uint32_t downloadColor = getStateColor(LED_STATE_DOWNLOAD);
+  const unsigned long now = millis();
 
   for (int i = 0; i < progressLEDs; i++) {
     int ledIndex = (direction > 0) ? i : (ledCount - 1 - i);
-    strip.setPixelColor(ledIndex, downloadColor);
+    strip.setPixelColor(ledIndex, applyWaveToColor_(downloadColor, progressWaveFactor_(i, now)));
   }
 
-  if (progressLEDs <= 0) {
-    headPos = 0;
-    headLastMs = millis();
-    return;
-  }
+  if (progressLEDs <= 0) return;
 
-  int headSpeed = constrain(80 - progressLEDs, 30, 80);
-  advanceMovingHead_(headPos, progressLEDs, millis(), headLastMs, headSpeed);
-  const int headPosI = ((int) headPos) % progressLEDs;
-  const int headIndex = headLedIndex_(headPosI, progressLEDs, ledCount, direction);
   const uint8_t brightness = settings.night_mode_enabled ? settings.night_mode_brightness : settings.global_brightness;
-  strip.setPixelColor(headIndex, strip.Color(brightness, brightness, brightness));
 
   if (progressLEDs > 5) {
-    int sparkle1 = (millis() / 250) % progressLEDs;
-    int sparkle2 = (millis() / 370 + 7) % progressLEDs;
+    int sparkle1 = (now / 250) % progressLEDs;
+    int sparkle2 = (now / 370 + 7) % progressLEDs;
     uint8_t sparkle1Brightness = (150 * brightness) / 255;
     uint8_t sparkle2Brightness = (100 * brightness) / 255;
-    strip.setPixelColor(headLedIndex_(sparkle1, progressLEDs, ledCount, direction),
+    strip.setPixelColor(progressLedIndex_(sparkle1, progressLEDs, ledCount, direction),
                         strip.Color(sparkle1Brightness, sparkle1Brightness, 255 * brightness / 255));
-    strip.setPixelColor(headLedIndex_(sparkle2, progressLEDs, ledCount, direction),
+    strip.setPixelColor(progressLedIndex_(sparkle2, progressLEDs, ledCount, direction),
                         strip.Color(sparkle2Brightness, sparkle2Brightness, 255 * brightness / 255));
   }
 }
 
 void showPrintingProgress() {
-  static float headPos = 0;
-  static unsigned long headLastMs = 0;
-
   const int ledCount = settings.led_count;
   const int progress = constrain(printer_state.progress, 0, 100);
   const float exactProgress = (float) progress / 100.0f * ledCount;
@@ -153,35 +144,19 @@ void showPrintingProgress() {
   const float partialBrightness = exactProgress - fullLEDs;
   const int direction = settings.printing_direction;
   const uint32_t printingColor = getStateColor(LED_STATE_PRINTING);
+  const unsigned long now = millis();
 
   for (int i = 0; i < ledCount; i++) {
     int ledIndex = (direction > 0) ? i : (ledCount - 1 - i);
     if (i < fullLEDs) {
-      strip.setPixelColor(ledIndex, printingColor);
+      strip.setPixelColor(ledIndex, applyWaveToColor_(printingColor, progressWaveFactor_(i, now)));
     } else if (i == fullLEDs && partialBrightness > 0.0f) {
-      uint8_t r = ((printingColor >> 16) & 0xFF) * partialBrightness;
-      uint8_t g = ((printingColor >> 8) & 0xFF) * partialBrightness;
-      uint8_t b = (printingColor & 0xFF) * partialBrightness;
-      strip.setPixelColor(ledIndex, strip.Color(r, g, b));
+      float factor = progressWaveFactor_(i, now) * partialBrightness;
+      strip.setPixelColor(ledIndex, applyWaveToColor_(printingColor, factor));
     } else {
       strip.setPixelColor(ledIndex, strip.Color(0, 0, 0));
     }
   }
-
-  int totalLitArea = fullLEDs + (partialBrightness > 0.5f ? 1 : 0);
-  totalLitArea = constrain(totalLitArea, 0, ledCount);
-  if (totalLitArea <= 0) {
-    headPos = 0;
-    headLastMs = millis();
-    return;
-  }
-
-  int headSpeed = constrain(80 - totalLitArea, 30, 80);
-  advanceMovingHead_(headPos, totalLitArea, millis(), headLastMs, headSpeed);
-  const int headPosI = ((int) headPos) % totalLitArea;
-  const int headIndex = headLedIndex_(headPosI, totalLitArea, ledCount, direction);
-  const uint8_t brightness = settings.night_mode_enabled ? settings.night_mode_brightness : settings.global_brightness;
-  strip.setPixelColor(headIndex, strip.Color(brightness, brightness, brightness));
 }
 
 void showPausedState() {

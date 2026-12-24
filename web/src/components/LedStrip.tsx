@@ -80,12 +80,12 @@ export function computeLedColors(
     const litCount = Math.max(1, Math.round((pct / 100) * count));
     const dir = dirOf(state, led);
     const c = color(isDl ? 2 : 1);
-    const headSpeed = 6;
-    const head = Math.floor((t * headSpeed) % litCount);
     for (let i = 0; i < count; i++) {
       const progressPos = dir > 0 ? i : count - 1 - i;
       if (progressPos < litCount) {
-        out[i] = progressPos === head ? rgb({ r: 255, g: 255, b: 255 }, b) : rgb(c, b);
+        const wave = 0.5 + 0.5 * Math.sin(progressPos * 0.85 - t * 2.8);
+        const factor = 0.30 + 0.70 * wave;
+        out[i] = rgb(c, b * factor);
       }
     }
     return out;
