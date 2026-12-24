@@ -396,8 +396,7 @@ void reconnect() {
 		Serial.println();
 		Serial.printf("Attempting MQTT connection #%d to %s:8883 (TLS)...\n", reconnectAttempts, serverIP.c_str());
 		
-		String clientId = "ESP32Client-";
-		clientId += String(random(0xffff), HEX);
+		String clientId = (strlen(settings.hostname) > 0) ? String(settings.hostname) : String("BambuTagger-Status");
 		
 		if (client.connect(clientId.c_str(), username.c_str(), password.c_str())) {
 			Serial.println("connected!");
@@ -504,7 +503,7 @@ void startMQTTService(bool isInitialConnection) {
 		attempts++;
 		Serial.printf(" MQTT connection attempt %d/%d...\n", attempts, maxAttempts);
 		
-		clientId = "ESP32Client-" + String(random(0xffff), HEX);
+		clientId = (strlen(settings.hostname) > 0) ? String(settings.hostname) : String("BambuTagger-Status");
 		
 		if (client.connect(clientId.c_str(), username.c_str(), password.c_str())) {
 			Serial.println(" MQTT connected successfully!");
