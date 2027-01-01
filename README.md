@@ -5,8 +5,8 @@
 <h1 align="center">BambuTagger-Status</h1>
 
 <p align="center">
-  <strong>ESP32-S3-Statuslicht für Bambu-Lab-3D-Drucker</strong><br>
-  WS2812B-LED-Streifen · Live-Vorschau im Browser · vollständige WLAN-Konfiguration
+  <strong>ESP32-S3 status light for Bambu Lab 3D printers</strong><br>
+  WS2812B LED strip · Live preview in the browser · Complete Wi-Fi configuration
 </p>
 
 <p align="center">
@@ -18,13 +18,15 @@
   <a href="https://ko-fi.com/bambutagger"><img alt="Ko-fi" src="https://img.shields.io/badge/Ko--fi-Support-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white"></a>
 </p>
 
+**English** | [Deutsch](README-de.md)
+
 <p align="center">
-  <a href="docs/screenshots/overview.png"><img src="docs/screenshots/overview.png" alt="BambuTagger-Status Web-Oberfläche: Übersicht mit Live-LED-Vorschau, Druckerdaten und Schnellzugriff" width="760"></a><br>
-  <sub><b>Web UI · Übersicht</b> — Live-LED-Vorschau, Druckerdaten und Schnellzugriff (Demo-Modus).</sub>
+  <a href="docs/screenshots/overview.png"><img src="docs/screenshots/overview.png" alt="BambuTagger-Status web interface: overview with live LED preview, printer data and quick access" width="760"></a><br>
+  <sub><b>Web UI · Overview</b> — Live LED preview, printer data and quick access (demo mode).</sub>
 </p>
 
 > [!NOTE]
-> Kein offizielles Produkt von Bambu Lab. Die Firmware nutzt die lokalen Statusdaten des Druckers per MQTT (LAN) oder optional die Bambu Cloud.
+> Not an official product of Bambu Lab. The firmware uses the printer's local status data via MQTT (LAN) or optionally the Bambu Cloud.
 
 ---
 
@@ -33,101 +35,101 @@
 <table>
   <tr>
     <td align="center" width="50%">
-      <a href="docs/screenshots/leds.png"><img src="docs/screenshots/leds.png" alt="LEDs und Farben mit Zustandsfarben, Helligkeit und Nachtmodus" width="380"></a><br>
-      <sub><b>LEDs &amp; Farben</b> — 12 Zustandsfarben, Helligkeit, Nachtmodus und Animationsrichtung</sub>
+      <a href="docs/screenshots/leds.png"><img src="docs/screenshots/leds.png" alt="LEDs and colors with state colors, brightness and night mode" width="380"></a><br>
+      <sub><b>LEDs &amp; colors</b> — 12 state colors, brightness, night mode and animation direction</sub>
     </td>
     <td align="center" width="50%">
-      <a href="docs/screenshots/printer.png"><img src="docs/screenshots/printer.png" alt="Drucker-Konfiguration mit lokalem MQTT und Cloud-Anmeldung" width="380"></a><br>
-      <sub><b>Drucker &amp; MQTT</b> — lokaler/globaler Modus, Cloud-Anmeldung und Fernsteuerung</sub>
+      <a href="docs/screenshots/printer.png"><img src="docs/screenshots/printer.png" alt="Printer configuration with local MQTT and cloud login" width="380"></a><br>
+      <sub><b>Printer &amp; MQTT</b> — local/global mode, cloud login and remote control</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <a href="docs/screenshots/network.png"><img src="docs/screenshots/network.png" alt="Netzwerk mit WLAN-Scan, Hostname und Hotspot" width="380"></a><br>
-      <sub><b>Netzwerk &amp; Hotspot</b> — WLAN-Scan, Hostname (mDNS) und Hotspot-Einstellungen</sub>
+      <a href="docs/screenshots/network.png"><img src="docs/screenshots/network.png" alt="Network with Wi-Fi scan, hostname and hotspot" width="380"></a><br>
+      <sub><b>Network &amp; hotspot</b> — Wi-Fi scan, hostname (mDNS) and hotspot settings</sub>
     </td>
     <td align="center" width="50%">
-      <a href="docs/screenshots/firmware.png"><img src="docs/screenshots/firmware.png" alt="Firmware-Seite mit Systeminfo, GitHub-Update und Protokoll" width="380"></a><br>
-      <sub><b>Firmware &amp; OTA</b> — Systeminfo, GitHub-Update, Protokoll und Werkseinstellungen</sub>
+      <a href="docs/screenshots/firmware.png"><img src="docs/screenshots/firmware.png" alt="Firmware page with system info, GitHub update and log" width="380"></a><br>
+      <sub><b>Firmware &amp; OTA</b> — system info, GitHub update, log and factory settings</sub>
     </td>
   </tr>
 </table>
 
-Alle Aufnahmen stammen aus dem Demo-Modus (`?demo=1`) der eingebetteten Web-Oberfläche.
+All screenshots come from the demo mode (`?demo=1`) of the embedded web interface.
 
 ---
 
-## Funktionen
+## Features
 
-| Bereich | Details |
+| Area | Details |
 | --- | --- |
-| **LED-Statusanzeige** | 12 Druckerzustände mit eigenen Farben und Animationen: Bereit, Druckt, Download, Pausiert, Fehler, Heizen, Kühlen, Fertig, Nivellieren, Reinigen, Kalibrieren, Referenzieren |
-| **Live-Vorschau** | Der LED-Streifen wird in der Web-Oberfläche in Echtzeit animiert dargestellt – inklusive Fortschrittsbalken, Wellen, Pulsieren und Regenbogen |
-| **Vorschau-Zustände** | Jeder Zustand kann direkt auf dem echten LED-Streifen getestet werden (Live / Vorschauzustand) |
-| **Farben & Helligkeit** | Farben für alle 12 Zustände per Farbwähler oder Hex-Wert, globale Helligkeit, Nachtmodus mit eigener Helligkeit |
-| **Animationsrichtung** | Regenbogen, Bereitschaft, Drucken und Download jeweils vorwärts oder rückwärts |
-| **Hardware** | LED-Anzahl (1–300) und Daten-GPIO (0–48) direkt in der Weboberfläche konfigurierbar |
-| **Verhalten** | P1-Serie-Modus, Auto-Off nach einstellbarem Leerlauf-Timeout, Licht an/aus mit Ausblendanimation |
-| **Bambu Lab MQTT** | Lokal per TLS (Port 8883, Benutzer `bblp`, Zugangscode) oder Global über die Bambu Cloud |
-| **Fernsteuerung** | Eigener MQTT-Broker mit Command-/Status-/Ack-/Printer-Topics (Helligkeit, Nachtmodus, Statusabfrage) |
-| **Netzwerk** | WLAN-Scan und -Wechsel, mDNS-Hostname, Hotspot-Fallback mit Captive Portal (Captive-Portal-DNS) |
-| **Wartung** | OTA-Update direkt im Browser, Systemprotokoll, Neustart, Werkseinstellungen |
-| **Demo-Modus** | Ohne Hardware: Die Web-App simuliert einen Bambu-Lab-Drucker samt Zuständen, Fortschritt und Temperaturen |
-| **Deutsch & responsiv** | Vollständig deutschsprachige Oberfläche für Smartphone, Tablet und Desktop |
+| **LED status display** | 12 printer states with their own colors and animations: Idle, Printing, Download, Paused, Error, Heating, Cooling, Finished, Leveling, Cleaning, Calibrating, Homing |
+| **Live preview** | The LED strip is animated in real time in the web interface – including progress bar, waves, pulsing and rainbow |
+| **Preview states** | Every state can be tested directly on the real LED strip (Live / preview state) |
+| **Colors & brightness** | Colors for all 12 states via color picker or hex value, global brightness, night mode with its own brightness |
+| **Animation direction** | Rainbow, idle, printing and download each forward or reverse |
+| **Hardware** | LED count (1–300) and data GPIO (0–48) configurable directly in the web interface |
+| **Behavior** | P1 series mode, auto-off after configurable idle timeout, light on/off with fade animation |
+| **Bambu Lab MQTT** | Locally via TLS (port 8883, user `bblp`, access code) or globally via the Bambu Cloud |
+| **Remote control** | Own MQTT broker with command/status/ack/printer topics (brightness, night mode, status query) |
+| **Network** | Wi-Fi scan and switching, mDNS hostname, hotspot fallback with captive portal (captive-portal DNS) |
+| **Maintenance** | OTA update directly in the browser, system log, reboot, factory settings |
+| **Demo mode** | Without hardware: the web app simulates a Bambu Lab printer including states, progress and temperatures |
+| **German & responsive** | Fully German-language interface for smartphone, tablet and desktop |
 
 ---
 
 ## Hardware
 
-| Bauteil | Empfehlung |
+| Component | Recommendation |
 | --- | --- |
-| MCU | ESP32-S3 mit **4 MB Flash** (Standard); 8- oder 16-MB-Module funktionieren ebenfalls, Arduino-Framework |
-| BIQU Panda Status | ESP32-C3-MINI, 4 MB Flash, 25 LEDs an GPIO 5: Build-Umgebung `panda_status` (`pio run -e panda_status`) |
-| LED-Streifen | WS2812B / NeoPixel, 5 V, Standard **26 LEDs** |
-| LED-Daten | Standard **GPIO 16** (im Web-UI änderbar) |
-| Stromversorgung | 5-V-Netzteil passend zur LED-Anzahl (bis zu 60 mA pro LED bei voller Weißlast) |
-| USB | USB-C zum ersten Flashen über den UART-Bridge des ESP32-S3-Boards |
+| MCU | ESP32-S3 with **4 MB flash** (default); 8 or 16 MB modules also work, Arduino framework |
+| BIQU Panda Status | ESP32-C3-MINI, 4 MB flash, 25 LEDs on GPIO 5: build environment `panda_status` (`pio run -e panda_status`) |
+| LED strip | WS2812B / NeoPixel, 5 V, default **26 LEDs** |
+| LED data | Default **GPIO 16** (changeable in the web UI) |
+| Power supply | 5 V power supply sized to the number of LEDs (up to 60 mA per LED at full white load) |
+| USB | USB-C for initial flashing via the UART bridge of the ESP32-S3 board |
 
-### Verdrahtung
+### Wiring
 
 ```text
-ESP32-S3 GPIO16 ───────► LED-Streifen Data In (DI)
-ESP32-S3 GND ──────────► LED-Streifen GND
-5-V-Netzteil + ────────► LED-Streifen VCC
-5-V-Netzteil GND ──────► ESP32-S3 GND (gemeinsame Masse!)
+ESP32-S3 GPIO16 ───────► LED strip Data In (DI)
+ESP32-S3 GND ──────────► LED strip GND
+5 V power supply + ────► LED strip VCC
+5 V power supply GND ──► ESP32-S3 GND (common ground!)
 ```
 
 > [!WARNING]
-> ⚡ Den LED-Streifen nicht direkt aus dem ESP32 versorgen. Bei 60 LEDs sind bei voller Weißlast ca. 3,6 A nötig; für 26 LEDs ca. 1,6 A. Die Firmware ist für 4 MB Flash ausgelegt (`partitions.csv` mit zwei 1,5-MB-OTA-Slots und 896-KB-LittleFS-Datenpartition) und läuft auch auf 8- oder 16-MB-Modulen.
+> ⚡ Do not power the LED strip directly from the ESP32. With 60 LEDs, about 3.6 A are required at full white load; for 26 LEDs about 1.6 A. The firmware is designed for 4 MB flash (`partitions.csv` with two 1.5 MB OTA slots and an 896 KB LittleFS data partition) and also runs on 8 or 16 MB modules.
 
 ---
 
-## Selbst bauen
+## Building it yourself
 
-Voraussetzungen: [PlatformIO](https://platformio.org/) (`pio`) und [Node.js](https://nodejs.org/) (für die Web-Oberfläche). Die fertige Weboberfläche wird als gzip-komprimierte Asset-Datei in die Firmware eingebettet.
+Prerequisites: [PlatformIO](https://platformio.org/) (`pio`) and [Node.js](https://nodejs.org/) (for the web interface). The finished web interface is embedded as a gzip-compressed asset file in the firmware.
 
 ```bash
-# 1. Web-Oberfläche bauen und einbetten
+# 1. Build and embed the web interface
 cd web
 npm install
 npm run build
 cd ..
-python scripts/embed_web.py     # erzeugt src/web_assets.h und src/web_assets.cpp
+python scripts/embed_web.py     # creates src/web_assets.h and src/web_assets.cpp
 
-# 2. Firmware bauen
+# 2. Build the firmware
 pio run -e esp32s3
 
-# Alternativ fuer BIQU / BIGTREETECH Panda Status (ESP32-C3, 25 LEDs an GPIO 5)
+# Alternatively for BIQU / BIGTREETECH Panda Status (ESP32-C3, 25 LEDs on GPIO 5)
 pio run -e panda_status
 
-# 3. Per USB flashen (Port anpassen)
+# 3. Flash via USB (adjust port)
 pio run -e esp32s3 -t upload --upload-port COM5
 pio run -e panda_status -t upload --upload-port COM5
 ```
 
-Die fertige Firmware liegt unter `.pio/build/esp32s3/firmware.bin`. Der erste Flash erfolgt per USB, spätere Updates per **OTA** in der Weboberfläche (Seite *Firmware*).
+The finished firmware is located at `.pio/build/esp32s3/firmware.bin`. The first flash is done via USB, later updates via **OTA** in the web interface (page *Firmware*).
 
-Bei jedem neuen GitHub-Release (veröffentlichtes Release oder manuell gestarteter Workflow *Release Firmware*) baut GitHub Actions die Firmwaren und hängt die Factory-Images `BambuTagger-Status.bin` (ESP32-S3) sowie `BambuTagger-Status-Biqu.bin` (BIQU Panda Status, ESP32-C3) an das Release an. Die Factory-Images enthalten Bootloader, Partitionstabelle, OTA-Daten und App und werden ab Adresse `0x0` per USB geflasht. Für OTA-Updates über die Weboberfläche werden zusätzlich `firmware.bin` (ESP32-S3) und `firmware-biqu.bin` (BIQU Panda Status) veröffentlicht:
+With every new GitHub release (published release or manually started *Release Firmware* workflow), GitHub Actions builds the firmwares and attaches the factory images `BambuTagger-Status.bin` (ESP32-S3) and `BambuTagger-Status-Biqu.bin` (BIQU Panda Status, ESP32-C3) to the release. The factory images contain bootloader, partition table, OTA data and app and are flashed from address `0x0` via USB. For OTA updates via the web interface, `firmware.bin` (ESP32-S3) and `firmware-biqu.bin` (BIQU Panda Status) are additionally published:
 
 ```bash
 esptool.py --chip esp32s3 --port COM5 --baud 460800 write_flash 0x0 BambuTagger-Status.bin
@@ -135,74 +137,74 @@ esptool.py --chip esp32s3 --port COM5 --baud 460800 write_flash 0x0 BambuTagger-
 
 ---
 
-## Erste Einrichtung
+## Initial setup
 
-1. Nach dem ersten Start (oder nach einem Werksreset) öffnet die Statusleuchte ihren Hotspot:
-   - **WLAN:** `BambuTagger-Status`
-   - **Passwort:** `987654321`
-   - **Adresse:** `http://192.168.4.1`
-2. Mit Smartphone oder PC verbinden und die Seite öffnen (Captive Portal leitet meist automatisch weiter).
-3. **Netzwerk:** Heim-WLAN (2,4 GHz) auswählen, Passwort eingeben, speichern. Das Gerät startet neu.
-4. Danach ist es unter `http://BambuTagger-Status.local` (Hostname im Netzwerk-Tab änderbar) oder seiner IP-Adresse erreichbar.
-5. **Drucker:** Auf der Seite *Drucker* den Modus wählen:
-   - **Lokal (LAN):** IP-Adresse/Hostname, Seriennummer und 8-stelligen Zugangscode (LAN-Only-Modus) eintragen. Die Kommunikation bleibt komplett im lokalen Netz.
-   - **Global (Cloud):** Bambu-Labor E-Mail, MakerWorld-Benutzername und Seriennummer eintragen, anmelden, ggf. E-Mail-Code bestätigen, danach „Speichern & verbinden“.
-6. **LEDs:** Auf der Seite *LEDs & Farben* Farben, Helligkeit und Animationen anpassen.
+1. After the first start (or after a factory reset), the status light opens its hotspot:
+   - **Wi-Fi:** `BambuTagger-Status`
+   - **Password:** `987654321`
+   - **Address:** `http://192.168.4.1`
+2. Connect with a smartphone or PC and open the page (captive portal usually forwards automatically).
+3. **Network:** Select home Wi-Fi (2.4 GHz), enter the password, save. The device restarts.
+4. After that, it is reachable at `http://BambuTagger-Status.local` (hostname changeable in the Network tab) or its IP address.
+5. **Printer:** On the *Printer* page, choose the mode:
+   - **Local (LAN):** Enter IP address/hostname, serial number and 8-digit access code (LAN-only mode). Communication stays entirely on the local network.
+   - **Global (Cloud):** Enter Bambu Lab email, MakerWorld username and serial number, log in, confirm email code if necessary, then "Save & connect".
+6. **LEDs:** On the *LEDs & Colors* page, adjust colors, brightness and animations.
 
-Fällt das Heim-WLAN aus, öffnet die Statusleuchte automatisch wieder ihren Hotspot. Der Hotspot kann auf der Netzwerk-Seite auch dauerhaft aktiviert werden.
+If the home Wi-Fi fails, the status light automatically reopens its hotspot. The hotspot can also be permanently enabled on the Network page.
 
 ---
 
-## Web-Oberfläche
+## Web interface
 
-| Seite | Funktionen |
+| Page | Functions |
 | --- | --- |
-| **Übersicht** | Live-Druckerdaten (Fortschritt, Restzeit, Düse, Bett, Schicht, MQTT), Schnellzugriff auf Licht, Helligkeit und Nachtmodus, LED-Zustand; im Demo-Modus Regler für Zustand, Fortschritt, Temperaturen und Restzeit |
-| **LEDs & Farben** | 12 Zustandsfarben (Farbwähler + Hex), Helligkeit, Nachtmodus, Animationsrichtungen, P1-Serienmodus, Auto-Off-Timeout, LED-Anzahl und GPIO-Pin |
-| **Drucker** | Lokaler/Globaler MQTT-Modus, Zugangscode, Cloud-Anmeldung inkl. Bestätigungscode und Token-Erneuerung, Fernsteuerungs-MQTT mit Topics und Befehlsübersicht |
-| **Netzwerk** | WLAN-Scan und -Wechsel, Hostname (mDNS), Hotspot-Einstellungen und Status |
-| **Firmware** | Geräteinfo, RAM/PSRAM/App-Partition, OTA-Upload mit Fortschritt, Systemprotokoll, Neustart, Werkseinstellungen |
+| **Overview** | Live printer data (progress, remaining time, nozzle, bed, layer, MQTT), quick access to light, brightness and night mode, LED state; in demo mode controls for state, progress, temperatures and remaining time |
+| **LEDs & Colors** | 12 state colors (color picker + hex), brightness, night mode, animation directions, P1 series mode, auto-off timeout, LED count and GPIO pin |
+| **Printer** | Local/global MQTT mode, access code, cloud login including confirmation code and token renewal, remote-control MQTT with topics and command overview |
+| **Network** | Wi-Fi scan and switching, hostname (mDNS), hotspot settings and status |
+| **Firmware** | Device info, RAM/PSRAM/app partition, OTA upload with progress, system log, reboot, factory settings |
 
-Rechts (bzw. mobil über den Button **Vorschau**) zeigt die **Live-Vorschau** den LED-Streifen mit dem aktuellen oder einem gewählten Testzustand. Über **Gerät verbinden** in der Seitenleiste kann sich die geöffnete Demo-Seite auch mit einer echten Statusleuchte im selben Netzwerk verbinden (`http://BambuTagger-Status.local`).
+On the right (or on mobile via the **Preview** button), the **live preview** shows the LED strip with the current or a selected test state. Via **Connect device** in the sidebar, the open demo page can also connect to a real status light on the same network (`http://BambuTagger-Status.local`).
 
-Ohne erreichbares Gerät startet die Web-App automatisch im **Demo-Modus** (`http://…/?demo=1` erzwingt ihn). Dort werden alle Seiten und die LED-Vorschau mit einem simulierten Drucker getestet.
-
----
-
-## LED-Zustände
-
-| Zustand | Farbe (Standard) | Animation |
-| --- | --- | --- |
-| Bereit (`idle`) | Grün `#025502` | Ruhige Welle mit Atmen und leichtem Funkeln |
-| Druckt (`printing`) | Grün `#00FF00` | Fortschrittsbalken mit wanderndem weißen Kopf |
-| Download (`downloading`) | Violett `#8C00FF` | Fortschrittsbalken mit Kopf und Funkeln |
-| Pausiert (`paused`) | Gelb `#FFFF00` | Sanftes Pulsieren |
-| Fehler (`error`) | Rot `#FF0000` | Blinken |
-| Heizt (`heating`) | Orange `#FF9147` | Wandernde Welle |
-| Kühlt (`cooling`) | Cyan `#00FFFF` | Gegenläufige Welle |
-| Fertig (`finished`) | Grün `#00FF00` | Ruhiges Pulsieren mit Funkeln |
-| Nivelliert (`leveling`) | Grün `#00FF00` | Wandernde Welle |
-| Reinigt (`cleaning`) | Dunkelgrün `#008080` | Wandernde Welle |
-| Kalibriert (`calibrating`) | Grün `#00FF00` | Wandernde Welle |
-| Referenziert (`homing`) | Dunkelgrün `#008080` | Wandernde Welle |
-| Auto-Off (`auto_off`) | — | Alle LEDs aus |
-
-Regenbogen läuft, solange kein Drucker verbunden ist oder der Zustand unbekannt ist. Die Richtung der Animationen lässt sich pro Gruppe umkehren. Die Farben werden in der LED-Seite direkt angepasst.
+Without a reachable device, the web app starts automatically in **demo mode** (`http://…/?demo=1` forces it). There, all pages and the LED preview can be tested with a simulated printer.
 
 ---
 
-## MQTT-Fernsteuerung
+## LED states
 
-Die Fernsteuerung nutzt einen frei wählbaren MQTT-Broker (Standard: `broker.hivemq.com:1883`).
-
-| Topic | Richtung | Inhalt |
+| State | Color (default) | Animation |
 | --- | --- | --- |
-| `bambuled/<device_id>/cmd` | eingehend | JSON-Befehl mit `command` und `id` |
-| `bambuled/<device_id>/status` | ausgehend | Gerätestatus inkl. Helligkeit, Nachtmodus, Lichtstatus und Farben |
-| `bambuled/<device_id>/ack` | ausgehend | Bestätigung eines Befehls |
-| `bambuled/<device_id>/printer` | ausgehend | Ausführlicher Druckerstatus |
+| Idle (`idle`) | Green `#025502` | Calm wave with breathing and light sparkle |
+| Printing (`printing`) | Green `#00FF00` | Progress bar with moving white head |
+| Download (`downloading`) | Violet `#8C00FF` | Progress bar with head and sparkle |
+| Paused (`paused`) | Yellow `#FFFF00` | Gentle pulsing |
+| Error (`error`) | Red `#FF0000` | Flashing |
+| Heating (`heating`) | Orange `#FF9147` | Moving wave |
+| Cooling (`cooling`) | Cyan `#00FFFF` | Counter-moving wave |
+| Finished (`finished`) | Green `#00FF00` | Calm pulsing with sparkle |
+| Leveling (`leveling`) | Green `#00FF00` | Moving wave |
+| Cleaning (`cleaning`) | Dark green `#008080` | Moving wave |
+| Calibrating (`calibrating`) | Green `#00FF00` | Moving wave |
+| Homing (`homing`) | Dark green `#008080` | Moving wave |
+| Auto-off (`auto_off`) | — | All LEDs off |
 
-Befehle:
+The rainbow runs as long as no printer is connected or the state is unknown. The direction of the animations can be reversed per group. Colors are adjusted directly on the LED page.
+
+---
+
+## MQTT remote control
+
+Remote control uses a freely selectable MQTT broker (default: `broker.hivemq.com:1883`).
+
+| Topic | Direction | Content |
+| --- | --- | --- |
+| `bambuled/<device_id>/cmd` | incoming | JSON command with `command` and `id` |
+| `bambuled/<device_id>/status` | outgoing | Device status including brightness, night mode, light state and colors |
+| `bambuled/<device_id>/ack` | outgoing | Acknowledgement of a command |
+| `bambuled/<device_id>/printer` | outgoing | Detailed printer status |
+
+Commands:
 
 ```json
 {"command":"set_brightness","id":"cmd_001","value":150}
@@ -210,82 +212,82 @@ Befehle:
 {"command":"get_status","id":"cmd_003"}
 ```
 
-`device_id` ist frei konfigurierbar; leer bedeutet automatisch die Chip-ID.
+`device_id` is freely configurable; empty means the chip ID is used automatically.
 
 ---
 
-## HTTP-API (Auszug)
+## HTTP API (excerpt)
 
-Alle Endpunkte liegen unter `/api/` und senden CORS-Header.
+All endpoints are under `/api/` and send CORS headers.
 
-| Methode & Pfad | Beschreibung |
+| Method & path | Description |
 | --- | --- |
-| `GET /api/meta` | Geräteinfo (Version, Chip, MAC, Speicher) |
-| `GET /api/status` | Kompletter Status inkl. Drucker, LED-Konfiguration, Vorschauzustand und OTA-Status |
-| `GET /api/config` | Konfiguration (Passwörter nur als `…Set`-Flags) |
-| `PUT /api/config/led` | LED-Farben, Helligkeit, Nachtmodus, Richtungen, Hardware, P1-Modus, Auto-Off |
-| `PUT /api/config/printer` | MQTT-Modus, Druckerdaten, Cloud-Daten, Fernsteuerung |
-| `PUT /api/config/wifi` / `PUT /api/config/ap` | WLAN- bzw. Hotspot-Einstellungen |
-| `POST /api/wifi/scan` | WLAN-Scan |
-| `POST /api/lights` | Licht an/aus (`{ "enabled": true }`) |
-| `POST /api/preview` | Vorschauzustand setzen (`{ "state": "printing" }` oder `null`) |
-| `POST /api/auth/login` / `verify` / `renew` | Bambu-Cloud-Anmeldung und Token-Erneuerung |
-| `POST /api/ota` | Firmware-Upload (multipart, Feld `firmware`) |
-| `GET /api/ota/check` | Neuestes GitHub-Release prüfen (`firmware.bin`, Vergleich mit `STATUS_VERSION`) |
-| `POST /api/ota/github` | Firmware vom GitHub-Release laden und installieren, danach Neustart |
-| `POST /api/system/reboot` / `POST /api/system/reset` | Neustart / Werkseinstellungen (`{ "confirm": "RESET" }`) |
-| `GET /api/logs` | Systemprotokoll (Ringpuffer, 80 Zeilen) |
+| `GET /api/meta` | Device info (version, chip, MAC, memory) |
+| `GET /api/status` | Complete status including printer, LED configuration, preview state and OTA status |
+| `GET /api/config` | Configuration (passwords only as `…Set` flags) |
+| `PUT /api/config/led` | LED colors, brightness, night mode, directions, hardware, P1 mode, auto-off |
+| `PUT /api/config/printer` | MQTT mode, printer data, cloud data, remote control |
+| `PUT /api/config/wifi` / `PUT /api/config/ap` | Wi-Fi or hotspot settings |
+| `POST /api/wifi/scan` | Wi-Fi scan |
+| `POST /api/lights` | Light on/off (`{ "enabled": true }`) |
+| `POST /api/preview` | Set preview state (`{ "state": "printing" }` or `null`) |
+| `POST /api/auth/login` / `verify` / `renew` | Bambu Cloud login and token renewal |
+| `POST /api/ota` | Firmware upload (multipart, field `firmware`) |
+| `GET /api/ota/check` | Check latest GitHub release (`firmware.bin`, comparison with `STATUS_VERSION`) |
+| `POST /api/ota/github` | Download and install firmware from the GitHub release, then reboot |
+| `POST /api/system/reboot` / `POST /api/system/reset` | Reboot / factory settings (`{ "confirm": "RESET" }`) |
+| `GET /api/logs` | System log (ring buffer, 80 lines) |
 
 ---
 
-## Projektstruktur
+## Project structure
 
 ```text
 BambuTagger-Status/
-├── platformio.ini              # PlatformIO-Projekt (ESP32-S3, Arduino, LittleFS)
-├── partitions.csv              # 4-MB-Layout: 2 × 1,5 MB OTA + 896 KB LittleFS
-├── scripts/embed_web.py        # bettet web/dist gzip-komprimiert in die Firmware ein
+├── platformio.ini              # PlatformIO project (ESP32-S3, Arduino, LittleFS)
+├── partitions.csv              # 4 MB layout: 2 × 1.5 MB OTA + 896 KB LittleFS
+├── scripts/embed_web.py        # embeds web/dist gzip-compressed into the firmware
 ├── src/
-│   ├── main.cpp                # Setup, LED-Task, Netzwerk-Task
-│   ├── LEDAnimations.*         # LED-Zustände/Animationen, Licht-Animation, Vorschau-Override
-│   ├── PrinterState.*          # Bambu-Statusauswertung (Temperatur, Fortschritt, Timeouts)
-│   ├── NetworkManager.*        # WLAN, Hotspot, Bambu-MQTT (lokal/global), Fernsteuerung
-│   ├── Settings.*              # Einstellungen + Tokens in LittleFS
-│   ├── web_server.*            # REST-API, OTA, captive Portal, Asset-Auslieferung
-│   ├── logbuf.*                # Ringpuffer für das Systemprotokoll
-│   ├── web_assets.*            # generiert von scripts/embed_web.py
+│   ├── main.cpp                # Setup, LED task, network task
+│   ├── LEDAnimations.*         # LED states/animations, light animation, preview override
+│   ├── PrinterState.*          # Bambu status parsing (temperature, progress, timeouts)
+│   ├── NetworkManager.*        # Wi-Fi, hotspot, Bambu MQTT (local/global), remote control
+│   ├── Settings.*              # Settings + tokens in LittleFS
+│   ├── web_server.*            # REST API, OTA, captive portal, asset delivery
+│   ├── logbuf.*                # Ring buffer for the system log
+│   ├── web_assets.*            # generated by scripts/embed_web.py
 │   └── version.h
-└── web/                        # React + TypeScript + Vite Web-Oberfläche
-    ├── src/pages/              # Übersicht, LEDs, Drucker, Netzwerk, Firmware
-    ├── src/components/         # LED-Streifen-Vorschau, StatusRail, UI-Bausteine
-    └── src/lib/                # API-Backend, Demo-Backend, Store, Typen
+└── web/                        # React + TypeScript + Vite web interface
+    ├── src/pages/              # Overview, LEDs, Printer, Network, Firmware
+    ├── src/components/         # LED strip preview, StatusRail, UI building blocks
+    └── src/lib/                # API backend, demo backend, store, types
 ```
 
-Die Firmware basiert auf der Logik des ursprünglichen **BambuLED** (LED-Animationen, Printer-State, MQTT) und ersetzt dessen eingebettete HTML-Seite durch eine moderne React-Oberfläche im Stil von **BambuTagger-Knomi**.
+The firmware is based on the logic of the original **BambuLED** (LED animations, printer state, MQTT) and replaces its embedded HTML page with a modern React interface in the style of **BambuTagger-Knomi**.
 
 ---
 
-## Fehlersuche
+## Troubleshooting
 
-- **Keine LEDs leuchten:** Stromversorgung und gemeinsame Masse prüfen, GPIO-Pin und LED-Anzahl auf der LED-Seite kontrollieren; WS2812B Data In muss am ersten LED-Eingang anliegen.
-- **Falsche Farben / Reihenfolge:** Es wird `NEO_GRB + NEO_KHZ800` verwendet (WS2812B). Bei anderen Chips ggf. LED-Typ in `LEDAnimations.cpp` anpassen.
-- **Drucker bleibt „Verbinde …“:** IP, Seriennummer und Zugangscode prüfen; der Drucker muss im LAN-Only-Modus erreichbar sein. Bei Global-Modus zuerst anmelden, dann „Speichern & verbinden“ (Neustart).
-- **WLAN wird nicht gefunden:** Nur 2,4 GHz wird unterstützt. Hotspot-Fallback nutzen und im Netzwerk-Tab wechseln.
-- **Gerät nicht unter `BambuTagger-Status.local` erreichbar:** IP-Adresse direkt verwenden; Hostname muss 3–31 Zeichen lang sein und mit einem Buchstaben beginnen.
-- **Firmware-Update:** Nur `.bin`-Dateien bis 1,5 MB über die Firmware-Seite hochladen; während des Updates nicht vom Strom trennen.
+- **No LEDs light up:** Check the power supply and common ground, verify the GPIO pin and LED count on the LED page; WS2812B Data In must be connected to the first LED input.
+- **Wrong colors / order:** `NEO_GRB + NEO_KHZ800` is used (WS2812B). For other chips, adjust the LED type in `LEDAnimations.cpp` if necessary.
+- **Printer stays at "Connecting …":** Check IP, serial number and access code; the printer must be reachable in LAN-only mode. In global mode, log in first, then "Save & connect" (restart).
+- **Wi-Fi not found:** Only 2.4 GHz is supported. Use the hotspot fallback and switch in the Network tab.
+- **Device not reachable at `BambuTagger-Status.local`:** Use the IP address directly; the hostname must be 3–31 characters long and start with a letter.
+- **Firmware update:** Only upload `.bin` files up to 1.5 MB via the Firmware page; do not disconnect power during the update.
 
 ---
 
-## Lizenz & Danksagung
+## License & acknowledgements
 
-Dieses Projekt steht unter der **GNU General Public License v3.0** (siehe [LICENSE](LICENSE)).
+This project is licensed under the **GNU General Public License v3.0** (see [LICENSE](LICENSE)).
 
-- LED-Logik und Druckerstatus-Auswertung basieren auf **BambuLED** von VID-PRO / NASA-0007.
-- Web-Design, Struktur und Komponenten sind inspiriert von **[BambuTagger-Knomi](https://github.com/VID-PRO/BambuTagger-Knomi)**.
-- Bambuddy-Statusdaten und Bambu-Lab-MQTT-Protokoll werden ohne Gewähr genutzt; kein offizielles Produkt von Bambu Lab.
+- LED logic and printer status parsing are based on **BambuLED** by VID-PRO / NASA-0007.
+- Web design, structure and components are inspired by **[BambuTagger-Knomi](https://github.com/VID-PRO/BambuTagger-Knomi)**.
+- Bambuddy status data and the Bambu Lab MQTT protocol are used without warranty; not an official product of Bambu Lab.
 
 ---
 
 <p align="center">
-  <sub>Mit ♥ für die 3D-Druck-Community gebaut · <a href="https://www.bambutagger.de">bambutagger.de</a> · <a href="https://ko-fi.com/bambutagger">Unterstützung via Ko-fi</a></sub>
+  <sub>Built with ♥ for the 3D printing community · <a href="https://www.bambutagger.de">bambutagger.de</a> · <a href="https://ko-fi.com/bambutagger">Support via Ko-fi</a></sub>
 </p>
