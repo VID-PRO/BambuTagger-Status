@@ -121,7 +121,7 @@ function ConnectModal({ open, onClose }: { open: boolean; onClose: () => void })
   return (
     <Modal
       open={open}
-      title="Mit einer Statusleuchte verbinden"
+      title="Mit einem GlowBuddy verbinden"
       onClose={onClose}
       footer={
         <>
@@ -144,7 +144,7 @@ function ConnectModal({ open, onClose }: { open: boolean; onClose: () => void })
         Öffne die Web-Oberfläche normalerweise direkt vom Gerät (<code>http://BambuTagger-GlowBuddy.local</code> oder die IP-Adresse). Diese Demo-Oberfläche kann sich aber auch aus dem Browser mit einem Gerät im selben Netzwerk verbinden.
       </p>
       <TextField
-        label="Adresse der Statusleuchte"
+        label="GlowBuddy-Adresse"
         placeholder="http://192.168.1.87"
         value={url}
         onChange={(e) => setUrl(e.target.value)}

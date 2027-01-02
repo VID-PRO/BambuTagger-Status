@@ -8,7 +8,7 @@ export function ConnectionPill() {
   const k = useStatus();
   if (k.mode === 'demo') return <Badge tone="warning" dot>DEMO-MODUS</Badge>;
   if (!k.connected) return <Badge tone="danger" dot>GETRENNT</Badge>;
-  return <Badge tone="accent" dot>{k.mode === 'remote' ? 'REMOTE ONLINE' : 'STATUS ONLINE'}</Badge>;
+  return <Badge tone="accent" dot>{k.mode === 'remote' ? 'REMOTE ONLINE' : 'GLOWBUDDY ONLINE'}</Badge>;
 }
 
 export function effectiveLedState(k: ReturnType<typeof useStatus>): string {

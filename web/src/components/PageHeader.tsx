@@ -27,7 +27,7 @@ export function PageLoading() {
   return (
     <div className="page-loading">
       <div className="spinner-ring" />
-      <span>Verbinde mit Status …</span>
+      <span>Verbinde mit GlowBuddy …</span>
     </div>
   );
 }

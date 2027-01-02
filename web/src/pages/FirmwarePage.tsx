@@ -264,7 +264,7 @@ export function FirmwarePage() {
       <Card
         eyebrow="GITHUB-RELEASE"
         title="Ein-Klick-Update"
-        subtitle="Prüft das neueste Release auf GitHub und installiert die passende firmware.bin direkt auf dem Status."
+        subtitle="Prüft das neueste Release auf GitHub und installiert die passende firmware.bin direkt auf den GlowBuddy."
         action={
           <Button
             variant="outline"
