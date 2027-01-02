@@ -77,7 +77,7 @@ async function httpJson<T>(base: string, path: string, init: RequestInit = {}, t
 export async function probeDevice(base: string, timeoutMs = 1500): Promise<DeviceInfo | null> {
   try {
     const meta = await httpJson<DeviceInfo>(base, '/api/meta', {}, timeoutMs);
-    if (!meta || typeof meta.name !== 'string' || !meta.name.includes('Status')) return null;
+    if (!meta || typeof meta.name !== 'string' || !/GlowBuddy|Status/.test(meta.name)) return null;
     return meta;
   } catch {
     return null;

@@ -141,7 +141,7 @@ function ConnectModal({ open, onClose }: { open: boolean; onClose: () => void })
       }
     >
       <p className="card-text">
-        Öffne die Web-Oberfläche normalerweise direkt vom Gerät (<code>http://BambuTagger-GlowBuddy.local</code> oder die IP-Adresse). Diese Demo-Oberfläche kann sich aber auch aus dem Browser mit einem Gerät im selben Netzwerk verbinden.
+        Öffne die Web-Oberfläche normalerweise direkt vom Gerät (<code>http://bambutagger-glowbuddy.local</code> oder die IP-Adresse). Diese Demo-Oberfläche kann sich aber auch aus dem Browser mit einem Gerät im selben Netzwerk verbinden.
       </p>
       <TextField
         label="GlowBuddy-Adresse"
