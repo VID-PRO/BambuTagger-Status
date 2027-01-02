@@ -22,7 +22,7 @@ const char *tokenKey(const char *filename) {
 }  // namespace
 
 // Use LittleFS when the flashed partition table has a SPIFFS/LittleFS data
-// partition (native BambuTagger-Status layout). When the firmware runs on the
+// partition (native BambuTagger-GlowBuddy layout). When the firmware runs on the
 // stock BIQU Panda Status partition table (no data/SPIFFS partition, only NVS),
 // transparently fall back to NVS Preferences so WiFi/hostname/settings persist.
 void settingsStorageInit() {
@@ -201,16 +201,16 @@ void loadSettings() {
   copyField(settings.wifi_password, sizeof(settings.wifi_password), doc["wifi_password"] | "");
   // Migrate the old default network name and hotspot credentials.
   bool apMigrated = false;
-  copyField(settings.hostname, sizeof(settings.hostname), doc["hostname"] | "BambuTagger-Status");
-  if (strcmp(settings.hostname, "bambuled") == 0) {
-    copyField(settings.hostname, sizeof(settings.hostname), "BambuTagger-Status");
+  copyField(settings.hostname, sizeof(settings.hostname), doc["hostname"] | "BambuTagger-GlowBuddy");
+  if (strcmp(settings.hostname, "bambuled") == 0 || strcmp(settings.hostname, "BambuTagger-Status") == 0) {
+    copyField(settings.hostname, sizeof(settings.hostname), "BambuTagger-GlowBuddy");
     apMigrated = true;
   }
   settings.ap_always_on = doc["ap_always_on"] | false;
-  copyField(settings.ap_ssid, sizeof(settings.ap_ssid), doc["ap_ssid"] | "BambuTagger-Status");
+  copyField(settings.ap_ssid, sizeof(settings.ap_ssid), doc["ap_ssid"] | "BambuTagger-GlowBuddy");
   copyField(settings.ap_password, sizeof(settings.ap_password), doc["ap_password"] | "987654321");
-  if (strcmp(settings.ap_ssid, "BambuLED") == 0) {
-    copyField(settings.ap_ssid, sizeof(settings.ap_ssid), "BambuTagger-Status");
+  if (strcmp(settings.ap_ssid, "BambuLED") == 0 || strcmp(settings.ap_ssid, "BambuTagger-Status") == 0) {
+    copyField(settings.ap_ssid, sizeof(settings.ap_ssid), "BambuTagger-GlowBuddy");
     apMigrated = true;
   }
   if (strcmp(settings.ap_password, "bambuled123") == 0) {

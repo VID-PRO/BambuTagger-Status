@@ -89,7 +89,7 @@ export function StatusRail({ compact = false }: { compact?: boolean }) {
               : 'Wird gerade auf dem LED-Streifen angezeigt.'
             : k.mode === 'demo'
               ? 'Live-Simulation im Browser. Über „Gerät verbinden“ spiegelst du eine echte Statusleuchte.'
-              : 'Spiegelt den LED-Streifen deiner BambuTagger-Status in Echtzeit.'}
+              : 'Spiegelt den LED-Streifen deiner BambuTagger-GlowBuddy in Echtzeit.'}
         </p>
       </div>
     </aside>

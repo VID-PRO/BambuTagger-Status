@@ -892,11 +892,11 @@ static GhReleaseInfo ghFetchLatestRelease() {
   HTTPClient http;
   http.setTimeout(12000);
   http.setFollowRedirects(HTTPC_FORCE_FOLLOW_REDIRECTS);
-  if (!http.begin(client, "https://api.github.com/repos/VID-PRO/BambuTagger-Status/releases/latest")) {
+  if (!http.begin(client, "https://api.github.com/repos/VID-PRO/BambuTagger-GlowBuddy/releases/latest")) {
     r.error = "GitHub-Verbindung fehlgeschlagen.";
     return r;
   }
-  http.addHeader("User-Agent", "BambuTagger-Status");
+  http.addHeader("User-Agent", "BambuTagger-GlowBuddy");
   http.addHeader("Accept", "application/vnd.github+json");
   int code = http.GET();
   if (code != 200) {
@@ -978,7 +978,7 @@ void handleOtaGithub() {
     failOta("Download-Verbindung fehlgeschlagen");
     return sendError(502, s_otaUp.error);
   }
-  http.addHeader("User-Agent", "BambuTagger-Status");
+  http.addHeader("User-Agent", "BambuTagger-GlowBuddy");
   int code = http.GET();
   if (code != 200) {
     http.end();

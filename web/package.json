@@ -1,9 +1,9 @@
 {
-  "name": "bambutagger-status-web",
+  "name": "bambutagger-glowbuddy-web",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Web configuration and live LED preview for BambuTagger-Status (BambuLED firmware)",
+  "description": "Web configuration and live LED preview for BambuTagger-GlowBuddy (BambuLED firmware)",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

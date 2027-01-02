@@ -226,7 +226,7 @@ export function NetworkPage() {
             value={hostname}
             onChange={(e) => setHostname(e.target.value)}
             error={hostTouched ? hostError : undefined}
-            hint={`Aufrufbar unter http://${hostname || 'BambuTagger-Status'}.local`}
+            hint={`Aufrufbar unter http://${hostname || 'BambuTagger-GlowBuddy'}.local`}
             autoComplete="off"
             spellCheck={false}
           />

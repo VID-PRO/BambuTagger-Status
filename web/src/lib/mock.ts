@@ -77,9 +77,9 @@ function defaultConfig(): ConfigResponse {
     wifi: {
       ssid: 'Demo-WLAN',
       passSet: true,
-      hostname: 'BambuTagger-Status',
+      hostname: 'BambuTagger-GlowBuddy',
       apAlwaysOn: false,
-      apSsid: 'BambuTagger-Status',
+      apSsid: 'BambuTagger-GlowBuddy',
       apPassSet: true,
     },
   };
@@ -147,7 +147,7 @@ export class MockBackend implements Backend {
     const led = this.ledStatus();
     return {
       meta: {
-        name: 'BambuTagger-Status',
+        name: 'BambuTagger-GlowBuddy',
         version: '1.0.0',
         build: 'Demo Build',
         chip: 'ESP32-S3 (Simulation)',

@@ -2,7 +2,7 @@
   <img src="Logo/klein.png" alt="BambuTagger" width="220">
 </p>
 
-<h1 align="center">BambuTagger-Status</h1>
+<h1 align="center">BambuTagger-GlowBuddy</h1>
 
 <p align="center">
   <strong>ESP32-S3 status light for Bambu Lab 3D printers</strong><br>
@@ -21,7 +21,7 @@
 **English** | [Deutsch](README-de.md)
 
 <p align="center">
-  <a href="docs/screenshots/overview.png"><img src="docs/screenshots/overview.png" alt="BambuTagger-Status web interface: overview with live LED preview, printer data and quick access" width="760"></a><br>
+  <a href="docs/screenshots/overview.png"><img src="docs/screenshots/overview.png" alt="BambuTagger-GlowBuddy web interface: overview with live LED preview, printer data and quick access" width="760"></a><br>
   <sub><b>Web UI · Overview</b> — Live LED preview, printer data and quick access (demo mode).</sub>
 </p>
 
@@ -129,10 +129,10 @@ pio run -e panda_status -t upload --upload-port COM5
 
 The finished firmware is located at `.pio/build/esp32s3/firmware.bin`. The first flash is done via USB, later updates via **OTA** in the web interface (page *Firmware*).
 
-With every new GitHub release (published release or manually started *Release Firmware* workflow), GitHub Actions builds the firmwares and attaches the factory images `BambuTagger-Status.bin` (ESP32-S3) and `BambuTagger-Status-Biqu.bin` (BIQU Panda Status, ESP32-C3) to the release. The factory images contain bootloader, partition table, OTA data and app and are flashed from address `0x0` via USB. For OTA updates via the web interface, `firmware.bin` (ESP32-S3) and `firmware-biqu.bin` (BIQU Panda Status) are additionally published:
+With every new GitHub release (published release or manually started *Release Firmware* workflow), GitHub Actions builds the firmwares and attaches the factory images `BambuTagger-GlowBuddy.bin` (ESP32-S3) and `BambuTagger-GlowBuddy-Biqu.bin` (BIQU Panda Status, ESP32-C3) to the release. The factory images contain bootloader, partition table, OTA data and app and are flashed from address `0x0` via USB. For OTA updates via the web interface, `firmware.bin` (ESP32-S3) and `firmware-biqu.bin` (BIQU Panda Status) are additionally published:
 
 ```bash
-esptool.py --chip esp32s3 --port COM5 --baud 460800 write_flash 0x0 BambuTagger-Status.bin
+esptool.py --chip esp32s3 --port COM5 --baud 460800 write_flash 0x0 BambuTagger-GlowBuddy.bin
 ```
 
 ---
@@ -140,12 +140,12 @@ esptool.py --chip esp32s3 --port COM5 --baud 460800 write_flash 0x0 BambuTagger-
 ## Initial setup
 
 1. After the first start (or after a factory reset), the status light opens its hotspot:
-   - **Wi-Fi:** `BambuTagger-Status`
+   - **Wi-Fi:** `BambuTagger-GlowBuddy`
    - **Password:** `987654321`
    - **Address:** `http://192.168.4.1`
 2. Connect with a smartphone or PC and open the page (captive portal usually forwards automatically).
 3. **Network:** Select home Wi-Fi (2.4 GHz), enter the password, save. The device restarts.
-4. After that, it is reachable at `http://BambuTagger-Status.local` (hostname changeable in the Network tab) or its IP address.
+4. After that, it is reachable at `http://BambuTagger-GlowBuddy.local` (hostname changeable in the Network tab) or its IP address.
 5. **Printer:** On the *Printer* page, choose the mode:
    - **Local (LAN):** Enter IP address/hostname, serial number and 8-digit access code (LAN-only mode). Communication stays entirely on the local network.
    - **Global (Cloud):** Enter Bambu Lab email, MakerWorld username and serial number, log in, confirm email code if necessary, then "Save & connect".
@@ -165,7 +165,7 @@ If the home Wi-Fi fails, the status light automatically reopens its hotspot. The
 | **Network** | Wi-Fi scan and switching, hostname (mDNS), hotspot settings and status |
 | **Firmware** | Device info, RAM/PSRAM/app partition, OTA upload with progress, system log, reboot, factory settings |
 
-On the right (or on mobile via the **Preview** button), the **live preview** shows the LED strip with the current or a selected test state. Via **Connect device** in the sidebar, the open demo page can also connect to a real status light on the same network (`http://BambuTagger-Status.local`).
+On the right (or on mobile via the **Preview** button), the **live preview** shows the LED strip with the current or a selected test state. Via **Connect device** in the sidebar, the open demo page can also connect to a real status light on the same network (`http://BambuTagger-GlowBuddy.local`).
 
 Without a reachable device, the web app starts automatically in **demo mode** (`http://…/?demo=1` forces it). There, all pages and the LED preview can be tested with a simulated printer.
 
@@ -243,7 +243,7 @@ All endpoints are under `/api/` and send CORS headers.
 ## Project structure
 
 ```text
-BambuTagger-Status/
+BambuTagger-GlowBuddy/
 ├── platformio.ini              # PlatformIO project (ESP32-S3, Arduino, LittleFS)
 ├── partitions.csv              # 4 MB layout: 2 × 1.5 MB OTA + 896 KB LittleFS
 ├── scripts/embed_web.py        # embeds web/dist gzip-compressed into the firmware
@@ -273,7 +273,7 @@ The firmware is based on the logic of the original **BambuLED** (LED animations,
 - **Wrong colors / order:** `NEO_GRB + NEO_KHZ800` is used (WS2812B). For other chips, adjust the LED type in `LEDAnimations.cpp` if necessary.
 - **Printer stays at "Connecting …":** Check IP, serial number and access code; the printer must be reachable in LAN-only mode. In global mode, log in first, then "Save & connect" (restart).
 - **Wi-Fi not found:** Only 2.4 GHz is supported. Use the hotspot fallback and switch in the Network tab.
-- **Device not reachable at `BambuTagger-Status.local`:** Use the IP address directly; the hostname must be 3–31 characters long and start with a letter.
+- **Device not reachable at `BambuTagger-GlowBuddy.local`:** Use the IP address directly; the hostname must be 3–31 characters long and start with a letter.
 - **Firmware update:** Only upload `.bin` files up to 1.5 MB via the Firmware page; do not disconnect power during the update.
 
 ---

@@ -2,7 +2,7 @@
   <img src="Logo/klein.png" alt="BambuTagger" width="220">
 </p>
 
-<h1 align="center">BambuTagger-Status</h1>
+<h1 align="center">BambuTagger-GlowBuddy</h1>
 
 <p align="center">
   <strong>ESP32-S3-Statuslicht für Bambu-Lab-3D-Drucker</strong><br>
@@ -21,7 +21,7 @@
 [English](README.md) | **Deutsch**
 
 <p align="center">
-  <a href="docs/screenshots/overview.png"><img src="docs/screenshots/overview.png" alt="BambuTagger-Status Web-Oberfläche: Übersicht mit Live-LED-Vorschau, Druckerdaten und Schnellzugriff" width="760"></a><br>
+  <a href="docs/screenshots/overview.png"><img src="docs/screenshots/overview.png" alt="BambuTagger-GlowBuddy Web-Oberfläche: Übersicht mit Live-LED-Vorschau, Druckerdaten und Schnellzugriff" width="760"></a><br>
   <sub><b>Web UI · Übersicht</b> — Live-LED-Vorschau, Druckerdaten und Schnellzugriff (Demo-Modus).</sub>
 </p>
 
@@ -129,10 +129,10 @@ pio run -e panda_status -t upload --upload-port COM5
 
 Die fertige Firmware liegt unter `.pio/build/esp32s3/firmware.bin`. Der erste Flash erfolgt per USB, spätere Updates per **OTA** in der Weboberfläche (Seite *Firmware*).
 
-Bei jedem neuen GitHub-Release (veröffentlichtes Release oder manuell gestarteter Workflow *Release Firmware*) baut GitHub Actions die Firmwaren und hängt die Factory-Images `BambuTagger-Status.bin` (ESP32-S3) sowie `BambuTagger-Status-Biqu.bin` (BIQU Panda Status, ESP32-C3) an das Release an. Die Factory-Images enthalten Bootloader, Partitionstabelle, OTA-Daten und App und werden ab Adresse `0x0` per USB geflasht. Für OTA-Updates über die Weboberfläche werden zusätzlich `firmware.bin` (ESP32-S3) und `firmware-biqu.bin` (BIQU Panda Status) veröffentlicht:
+Bei jedem neuen GitHub-Release (veröffentlichtes Release oder manuell gestarteter Workflow *Release Firmware*) baut GitHub Actions die Firmwaren und hängt die Factory-Images `BambuTagger-GlowBuddy.bin` (ESP32-S3) sowie `BambuTagger-GlowBuddy-Biqu.bin` (BIQU Panda Status, ESP32-C3) an das Release an. Die Factory-Images enthalten Bootloader, Partitionstabelle, OTA-Daten und App und werden ab Adresse `0x0` per USB geflasht. Für OTA-Updates über die Weboberfläche werden zusätzlich `firmware.bin` (ESP32-S3) und `firmware-biqu.bin` (BIQU Panda Status) veröffentlicht:
 
 ```bash
-esptool.py --chip esp32s3 --port COM5 --baud 460800 write_flash 0x0 BambuTagger-Status.bin
+esptool.py --chip esp32s3 --port COM5 --baud 460800 write_flash 0x0 BambuTagger-GlowBuddy.bin
 ```
 
 ---
@@ -140,12 +140,12 @@ esptool.py --chip esp32s3 --port COM5 --baud 460800 write_flash 0x0 BambuTagger-
 ## Erste Einrichtung
 
 1. Nach dem ersten Start (oder nach einem Werksreset) öffnet die Statusleuchte ihren Hotspot:
-   - **WLAN:** `BambuTagger-Status`
+   - **WLAN:** `BambuTagger-GlowBuddy`
    - **Passwort:** `987654321`
    - **Adresse:** `http://192.168.4.1`
 2. Mit Smartphone oder PC verbinden und die Seite öffnen (Captive Portal leitet meist automatisch weiter).
 3. **Netzwerk:** Heim-WLAN (2,4 GHz) auswählen, Passwort eingeben, speichern. Das Gerät startet neu.
-4. Danach ist es unter `http://BambuTagger-Status.local` (Hostname im Netzwerk-Tab änderbar) oder seiner IP-Adresse erreichbar.
+4. Danach ist es unter `http://BambuTagger-GlowBuddy.local` (Hostname im Netzwerk-Tab änderbar) oder seiner IP-Adresse erreichbar.
 5. **Drucker:** Auf der Seite *Drucker* den Modus wählen:
    - **Lokal (LAN):** IP-Adresse/Hostname, Seriennummer und 8-stelligen Zugangscode (LAN-Only-Modus) eintragen. Die Kommunikation bleibt komplett im lokalen Netz.
    - **Global (Cloud):** Bambu-Labor E-Mail, MakerWorld-Benutzername und Seriennummer eintragen, anmelden, ggf. E-Mail-Code bestätigen, danach „Speichern & verbinden“.
@@ -165,7 +165,7 @@ Fällt das Heim-WLAN aus, öffnet die Statusleuchte automatisch wieder ihren Hot
 | **Netzwerk** | WLAN-Scan und -Wechsel, Hostname (mDNS), Hotspot-Einstellungen und Status |
 | **Firmware** | Geräteinfo, RAM/PSRAM/App-Partition, OTA-Upload mit Fortschritt, Systemprotokoll, Neustart, Werkseinstellungen |
 
-Rechts (bzw. mobil über den Button **Vorschau**) zeigt die **Live-Vorschau** den LED-Streifen mit dem aktuellen oder einem gewählten Testzustand. Über **Gerät verbinden** in der Seitenleiste kann sich die geöffnete Demo-Seite auch mit einer echten Statusleuchte im selben Netzwerk verbinden (`http://BambuTagger-Status.local`).
+Rechts (bzw. mobil über den Button **Vorschau**) zeigt die **Live-Vorschau** den LED-Streifen mit dem aktuellen oder einem gewählten Testzustand. Über **Gerät verbinden** in der Seitenleiste kann sich die geöffnete Demo-Seite auch mit einer echten Statusleuchte im selben Netzwerk verbinden (`http://BambuTagger-GlowBuddy.local`).
 
 Ohne erreichbares Gerät startet die Web-App automatisch im **Demo-Modus** (`http://…/?demo=1` erzwingt ihn). Dort werden alle Seiten und die LED-Vorschau mit einem simulierten Drucker getestet.
 
@@ -243,7 +243,7 @@ Alle Endpunkte liegen unter `/api/` und senden CORS-Header.
 ## Projektstruktur
 
 ```text
-BambuTagger-Status/
+BambuTagger-GlowBuddy/
 ├── platformio.ini              # PlatformIO-Projekt (ESP32-S3, Arduino, LittleFS)
 ├── partitions.csv              # 4-MB-Layout: 2 × 1,5 MB OTA + 896 KB LittleFS
 ├── scripts/embed_web.py        # bettet web/dist gzip-komprimiert in die Firmware ein
@@ -273,7 +273,7 @@ Die Firmware basiert auf der Logik des ursprünglichen **BambuLED** (LED-Animati
 - **Falsche Farben / Reihenfolge:** Es wird `NEO_GRB + NEO_KHZ800` verwendet (WS2812B). Bei anderen Chips ggf. LED-Typ in `LEDAnimations.cpp` anpassen.
 - **Drucker bleibt „Verbinde …“:** IP, Seriennummer und Zugangscode prüfen; der Drucker muss im LAN-Only-Modus erreichbar sein. Bei Global-Modus zuerst anmelden, dann „Speichern & verbinden“ (Neustart).
 - **WLAN wird nicht gefunden:** Nur 2,4 GHz wird unterstützt. Hotspot-Fallback nutzen und im Netzwerk-Tab wechseln.
-- **Gerät nicht unter `BambuTagger-Status.local` erreichbar:** IP-Adresse direkt verwenden; Hostname muss 3–31 Zeichen lang sein und mit einem Buchstaben beginnen.
+- **Gerät nicht unter `BambuTagger-GlowBuddy.local` erreichbar:** IP-Adresse direkt verwenden; Hostname muss 3–31 Zeichen lang sein und mit einem Buchstaben beginnen.
 - **Firmware-Update:** Nur `.bin`-Dateien bis 1,5 MB über die Firmware-Seite hochladen; während des Updates nicht vom Strom trennen.
 
 ---

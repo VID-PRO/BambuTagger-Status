@@ -396,7 +396,7 @@ void reconnect() {
 		Serial.println();
 		Serial.printf("Attempting MQTT connection #%d to %s:8883 (TLS)...\n", reconnectAttempts, serverIP.c_str());
 		
-		String clientId = (strlen(settings.hostname) > 0) ? String(settings.hostname) : String("BambuTagger-Status");
+		String clientId = (strlen(settings.hostname) > 0) ? String(settings.hostname) : String("BambuTagger-GlowBuddy");
 		
 		if (client.connect(clientId.c_str(), username.c_str(), password.c_str())) {
 			Serial.println("connected!");
@@ -503,7 +503,7 @@ void startMQTTService(bool isInitialConnection) {
 		attempts++;
 		Serial.printf(" MQTT connection attempt %d/%d...\n", attempts, maxAttempts);
 		
-		clientId = (strlen(settings.hostname) > 0) ? String(settings.hostname) : String("BambuTagger-Status");
+		clientId = (strlen(settings.hostname) > 0) ? String(settings.hostname) : String("BambuTagger-GlowBuddy");
 		
 		if (client.connect(clientId.c_str(), username.c_str(), password.c_str())) {
 			Serial.println(" MQTT connected successfully!");

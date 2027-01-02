@@ -11,4 +11,4 @@
 #define STATUS_VERSION "0.0.0-dev"
 #endif
 
-#define STATUS_NAME "BambuTagger-Status"
+#define STATUS_NAME "BambuTagger-GlowBuddy"

@@ -14,7 +14,7 @@ import type {
   WifiUpdate,
 } from './types';
 
-const DEVICE_KEY = 'bambutagger-status.remoteDevice';
+const DEVICE_KEY = 'bambutagger-glowbuddy.remoteDevice';
 
 export interface ToastItem {
   id: number;
@@ -430,7 +430,7 @@ export function StatusProvider({ children }: { children: React.ReactNode }) {
       }
       const meta = await probeDevice(cleaned, 2500);
       if (!meta) {
-        toast(`Kein BambuTagger-Status unter ${cleaned} erreichbar.`, 'error');
+        toast(`Kein BambuTagger-GlowBuddy unter ${cleaned} erreichbar.`, 'error');
         return false;
       }
       try {

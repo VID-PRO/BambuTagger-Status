@@ -78,11 +78,11 @@ struct LEDSettings {
   // WiFi credentials (empty until configured via the web UI / hotspot)
   char wifi_ssid[33] = "";
   char wifi_password[65] = "";
-  char hostname[32] = "BambuTagger-Status";
+  char hostname[32] = "BambuTagger-GlowBuddy";
 
   // Fallback hotspot (active when WiFi fails, or always when ap_always_on)
   bool ap_always_on = false;
-  char ap_ssid[33] = "BambuTagger-Status";
+  char ap_ssid[33] = "BambuTagger-GlowBuddy";
   char ap_password[65] = "987654321";
 
   // MQTT credentials (Local Mode: direct to the printer)

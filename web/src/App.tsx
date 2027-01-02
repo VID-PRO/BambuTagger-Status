@@ -49,7 +49,7 @@ function Sidebar({ route, onConnect }: { route: Route; onConnect: () => void }) 
         <img src={logoUrl} className="brand-logo" alt="BambuTagger Logo" />
         <span className="brand-copy">
           <span className="brand-name">BambuTagger</span>
-          <span className="brand-sub">STATUS</span>
+          <span className="brand-sub">GLOWBUDDY</span>
         </span>
       </a>
 
@@ -67,7 +67,7 @@ function Sidebar({ route, onConnect }: { route: Route; onConnect: () => void }) 
           <div className="device-card-top">
             <span className={`conn-dot ${k.mode === 'demo' ? 'is-demo' : k.connected ? 'is-on' : 'is-off'}`} />
             <span className="device-card-title">
-              {k.mode === 'demo' ? 'Browser-Demo' : k.connected ? 'Status online' : 'Status getrennt'}
+              {k.mode === 'demo' ? 'Browser-Demo' : k.connected ? 'GlowBuddy online' : 'GlowBuddy getrennt'}
             </span>
           </div>
           {k.mode === 'demo' ? (
@@ -105,7 +105,7 @@ function ConnectModal({ open, onClose }: { open: boolean; onClose: () => void })
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    if (open) setUrl(k.mode === 'remote' && k.backend ? k.backend.baseUrl : 'http://bambutagger-status.local');
+    if (open) setUrl(k.mode === 'remote' && k.backend ? k.backend.baseUrl : 'http://bambutagger-glowbuddy.local');
   }, [open, k.mode, k.backend]);
 
   const connect = async () => {
@@ -141,7 +141,7 @@ function ConnectModal({ open, onClose }: { open: boolean; onClose: () => void })
       }
     >
       <p className="card-text">
-        Öffne die Web-Oberfläche normalerweise direkt vom Gerät (<code>http://BambuTagger-Status.local</code> oder die IP-Adresse). Diese Demo-Oberfläche kann sich aber auch aus dem Browser mit einem Gerät im selben Netzwerk verbinden.
+        Öffne die Web-Oberfläche normalerweise direkt vom Gerät (<code>http://BambuTagger-GlowBuddy.local</code> oder die IP-Adresse). Diese Demo-Oberfläche kann sich aber auch aus dem Browser mit einem Gerät im selben Netzwerk verbinden.
       </p>
       <TextField
         label="Adresse der Statusleuchte"
@@ -197,7 +197,7 @@ export default function App() {
     return (
       <div className="splash">
         <img src={logoUrl} className="splash-logo" alt="BambuTagger Logo" />
-        <div className="splash-title">BambuTagger <span>STATUS</span></div>
+        <div className="splash-title">BambuTagger <span>GLOWBUDDY</span></div>
         <div className="splash-sub">Verbinde mit deiner Statusleuchte …</div>
         <div className="splash-bar"><i /></div>
       </div>
@@ -243,7 +243,7 @@ export default function App() {
             <img src={logoUrl} className="brand-logo" alt="BambuTagger Logo" />
             <span className="brand-copy">
               <span className="brand-name">BambuTagger</span>
-              <span className="brand-sub">STATUS</span>
+              <span className="brand-sub">GLOWBUDDY</span>
             </span>
           </a>
           <ConnectionPill />
@@ -290,7 +290,7 @@ export default function App() {
         </div>
 
         <footer className="site-footer">
-          <span>© 2026 BambuTagger · BambuTagger-Status v{k.status.meta.version}</span>
+          <span>© 2026 BambuTagger · BambuTagger-GlowBuddy v{k.status.meta.version}</span>
           <span className="footer-sep">·</span>
           <a href="https://www.bambutagger.de" target="_blank" rel="noreferrer">bambutagger.de</a>
           <span className="footer-sep">·</span>
