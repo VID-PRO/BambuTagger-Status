@@ -21,8 +21,8 @@
 [English](README.md) | **Deutsch**
 
 <p align="center">
-  <a href="docs/screenshots/overview.png"><img src="docs/screenshots/overview.png" alt="BambuTagger-GlowBuddy Web-Oberfläche: Übersicht mit Live-LED-Vorschau, Druckerdaten und Schnellzugriff" width="760"></a><br>
-  <sub><b>Web UI · Übersicht</b> — Live-LED-Vorschau, Druckerdaten und Schnellzugriff (Demo-Modus).</sub>
+  <a href="docs/screenshots/mockup.png"><img src="docs/screenshots/mockup.png" alt="BambuTagger-GlowBuddy Mockup: 3D-gedruckter P2S-Riser mit leuchtender grüner LED-Leiste in der vorderen Aussparung auf der rechten Hälfte" width="760"></a><br>
+  <sub><b>Mockup</b> — GlowBuddy-Riser für den P2S mit LED-Leiste in der vorderen Aussparung auf der rechten Hälfte.</sub>
 </p>
 
 > [!NOTE]

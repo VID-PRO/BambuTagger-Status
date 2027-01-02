@@ -21,8 +21,8 @@
 **English** | [Deutsch](README-de.md)
 
 <p align="center">
-  <a href="docs/screenshots/overview.png"><img src="docs/screenshots/overview.png" alt="BambuTagger-GlowBuddy web interface: overview with live LED preview, printer data and quick access" width="760"></a><br>
-  <sub><b>Web UI · Overview</b> — Live LED preview, printer data and quick access (demo mode).</sub>
+  <a href="docs/screenshots/mockup.png"><img src="docs/screenshots/mockup.png" alt="BambuTagger-GlowBuddy mockup: 3D-printed P2S riser with glowing green LED strip in the front recess on the right half" width="760"></a><br>
+  <sub><b>Mockup</b> — GlowBuddy riser for the P2S with LED strip in the front recess on the right half.</sub>
 </p>
 
 > [!NOTE]
