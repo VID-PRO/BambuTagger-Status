@@ -14,7 +14,7 @@
   <img alt="Platform" src="https://img.shields.io/badge/Platform-ESP32--S3-2D2D2D?style=flat-square">
   <img alt="Framework" src="https://img.shields.io/badge/Framework-Arduino-2D2D2D?style=flat-square">
   <img alt="Web UI" src="https://img.shields.io/badge/Web_UI-React_%2B_Vite-61DAFB?style=flat-square">
-  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square"></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-AGPL--3.0-blue?style=flat-square"></a>
   <a href="https://ko-fi.com/bambutagger"><img alt="Ko-fi" src="https://img.shields.io/badge/Ko--fi-Support-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white"></a>
 </p>
 
@@ -280,7 +280,7 @@ Die Firmware basiert auf der Logik des ursprünglichen **BambuLED** (LED-Animati
 
 ## Lizenz & Danksagung
 
-Dieses Projekt steht unter der **GNU General Public License v3.0** (siehe [LICENSE](LICENSE)).
+Dieses Projekt steht unter der **GNU Affero General Public License v3.0 (AGPL-3.0)** (siehe [LICENSE](LICENSE)).
 
 - LED-Logik und Druckerstatus-Auswertung basieren auf **BambuLED** von VID-PRO / NASA-0007.
 - Web-Design, Struktur und Komponenten sind inspiriert von **[BambuTagger-Knomi](https://github.com/VID-PRO/BambuTagger-Knomi)**.
